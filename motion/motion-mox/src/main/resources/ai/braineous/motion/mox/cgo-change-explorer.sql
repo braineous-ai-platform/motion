@@ -1,0 +1,1 @@
+SELECT * FROM cgo_edges_observability.aggregate('[{"$match":{"operation":{"$in":["ADD","UPDATE","REMOVE"]}}},{"$project":{"_id":0,"edgeId":1,"fromFactId":1,"toFactId":1,"operation":1,"observedAt":1}},{"$sort":{"observedAt":1}}]','{}')
