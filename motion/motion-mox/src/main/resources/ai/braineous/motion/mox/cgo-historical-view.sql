@@ -1,0 +1,3 @@
+{% set tf = get_time_filter(strftime="%Y-%m-%dT%H:%M:%S.%fZ", remove_filter=True) %}
+{% set t = url_param("T") or tf.to_expr %}
+SELECT * FROM cgo_edges_observability.aggregate('[{"$match":{"observedAt":{"$lte":"{{ t }}"}}},{"$sort":{"observedAt":1}},{"$group":{"_id":"$edgeId","edgeId":{"$last":"$edgeId"},"fromFactId":{"$last":"$fromFactId"},"toFactId":{"$last":"$toFactId"},"operation":{"$last":"$operation"},"observedAt":{"$last":"$observedAt"}}},{"$match":{"operation":{"$in":["ADD","UPDATE"]}}},{"$project":{"_id":0,"edgeId":1,"fromFactId":1,"toFactId":1,"operation":1,"observedAt":1}},{"$sort":{"observedAt":1}}]','{}')
