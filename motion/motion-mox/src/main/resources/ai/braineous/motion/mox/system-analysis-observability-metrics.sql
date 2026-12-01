@@ -1,0 +1,1 @@
+SELECT * FROM analysis_observability.aggregate('[{"$group":{"_id":null,"observation_count":{"$sum":1},"analysis_ids":{"$addToSet":"$analysisId"}}},{"$project":{"_id":0,"observation_count":1,"distinct_analysis_count":{"$size":"$analysis_ids"}}}]','{}')

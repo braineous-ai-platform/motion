@@ -1,0 +1,1 @@
+SELECT * FROM analysis_observability.aggregate('[{"$project":{"_id":1,"analysisId":1,"createdAt":1,"observableFactAnchor":"$perception.observation.observable.observableFactAnchor"}},{"$sort":{"_id":1}}]','{}')

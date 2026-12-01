@@ -22,12 +22,15 @@ public class AnalysisStore {
 
     private static final String DEFAULT_DB_NAME = "motion";
     private static final String DEFAULT_COLLECTION_NAME = "analysis_store";
+    private static final String DEFAULT_OBSERVABILITY_COLLECTION_NAME =
+            "analysis_observability";
 
     @Inject
     MongoClient mongoClient;
 
     private String dbName = DEFAULT_DB_NAME;
     private String collectionName = DEFAULT_COLLECTION_NAME;
+    private String observabilityCollectionName = DEFAULT_OBSERVABILITY_COLLECTION_NAME;
 
     public AnalysisStore() {
     }
@@ -39,6 +42,7 @@ public class AnalysisStore {
         this.mongoClient = mongoClient;
         this.dbName = dbName;
         this.collectionName = collectionName;
+        this.observabilityCollectionName = DEFAULT_OBSERVABILITY_COLLECTION_NAME;
     }
 
     public void put(SystemAnalysis analysis) {
@@ -57,6 +61,12 @@ public class AnalysisStore {
                 eq("analysisId", key),
                 replacement,
                 new ReplaceOptions().upsert(true));
+
+        try {
+            this.persistObservability(analysis);
+        } catch (RuntimeException exception) {
+            // best-effort: analysis_store put remains authoritative
+        }
     }
 
     public SystemAnalysis get(String analysisId) {
@@ -86,9 +96,19 @@ public class AnalysisStore {
         getCollection().deleteOne(eq("analysisId", key));
     }
 
+    private void persistObservability(SystemAnalysis analysis) {
+        Document observation = Document.parse(analysis.toJson());
+        getObservabilityCollection().insertOne(observation);
+    }
+
     private MongoCollection<Document> getCollection() {
         MongoDatabase database = mongoClient.getDatabase(dbName);
         return database.getCollection(collectionName);
+    }
+
+    private MongoCollection<Document> getObservabilityCollection() {
+        MongoDatabase database = mongoClient.getDatabase(dbName);
+        return database.getCollection(observabilityCollectionName);
     }
 
     private String safe(String value) {

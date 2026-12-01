@@ -1,0 +1,1 @@
+SELECT * FROM analysis_observability.aggregate('[{"$project":{"_id":1,"analysisId":1,"facts":"$perception.observation.observable.observableFacts"}},{"$unwind":{"path":"$facts","preserveNullAndEmptyArrays":true}},{"$project":{"_id":1,"analysisId":1,"id":"$facts.id","mode":"$facts.mode","text":"$facts.text"}}]','{}')

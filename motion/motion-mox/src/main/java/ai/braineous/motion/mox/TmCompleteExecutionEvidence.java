@@ -15,6 +15,31 @@ public final class TmCompleteExecutionEvidence {
 
     public static final int DATABASE_ID = 2;
 
+    public static final int DASHBOARD_ID = 6;
+
+    public static final int SUCCESS_CHART_ID = 11;
+
+    public static final int FAILURE_CHART_ID = 12;
+
+    public static final int BAR_CHART_ID = 13;
+
+    public static final String HEADING_ID = "Transaction";
+
+    public static final String HEADING_DESCRIPTION = "Description";
+
+    public static final String HEADING_STEP_RESULTS = "Step results";
+
+    public static final String HEADING_COMMIT_ORDER = "Commit order";
+
+    public static final String HEADING_POLICY_REF = "Policy";
+
+    public static final String HEADING_GATE_RESULT = "Gate result";
+
+    public static final String DASHBOARD_CSS =
+            "\n.dashboard-header .header-controls { display: none !important; }\n"
+                    + "#slice_13-controls { display: none !important; }\n"
+                    + ".header-title a { pointer-events: none; cursor: default; }\n";
+
     public static final String FIELD_ID = "_id";
 
     public static final String FIELD_DESCRIPTION = "description";
