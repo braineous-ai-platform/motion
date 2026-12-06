@@ -251,7 +251,18 @@ public class SystemAnalysisObservabilityViewIT {
 
         JsonArray perceptionGraph = this.executeChart(
                 SystemAnalysisObservability.PERCEPTION_GRAPH_CHART_ID);
-        Assertions.assertEquals(4, perceptionGraph.size(), "unfiltered perception graph overlays 4 edges");
+        Map<String, Integer> expectedEdges = this.perceptionEdgePairs(source);
+        Console.log(
+                "SystemAnalysisObservabilityViewIT.expected.perception.edges",
+                String.valueOf(expectedEdges.size()));
+        Console.log(
+                "SystemAnalysisObservabilityViewIT.actual.perception.edges",
+                String.valueOf(perceptionGraph.size()));
+        Assertions.assertEquals(
+                expectedEdges.size(),
+                perceptionGraph.size(),
+                "unfiltered perception graph overlays unique source edge pairs");
+        this.assertPerceptionGraph(expectedEdges, perceptionGraph);
 
         JsonArray executionGraph = this.executeChart(
                 SystemAnalysisObservability.EXECUTION_GRAPH_CHART_ID);
@@ -656,6 +667,89 @@ public class SystemAnalysisObservabilityViewIT {
         Console.log(
                 "SystemAnalysisObservabilityViewIT.dashboard.api.url",
                 this.readString(result, "url"));
+    }
+
+    private Map<String, Integer> perceptionEdgePairs(SourceRecords source) {
+        Map<String, Integer> pairs = new HashMap<String, Integer>();
+        for (Map.Entry<String, JsonObject> entry : source.byId.entrySet()) {
+            JsonElement edges = this.reasoningViewEdges(
+                    entry.getValue().get(SystemAnalysisObservability.FIELD_PERCEPTION));
+            if (edges == null || edges.isJsonNull() || !edges.isJsonObject()) {
+                continue;
+            }
+            for (Map.Entry<String, JsonElement> edgeEntry : edges.getAsJsonObject().entrySet()) {
+                JsonElement value = edgeEntry.getValue();
+                if (value == null || !value.isJsonObject()) {
+                    continue;
+                }
+                JsonObject edge = value.getAsJsonObject();
+                String from = this.readId(edge.get(SystemAnalysisObservability.FIELD_FROM_FACT_ID));
+                String to = this.readId(edge.get(SystemAnalysisObservability.FIELD_TO_FACT_ID));
+                String key = this.edgePairKey(from, to);
+                Integer count = pairs.get(key);
+                if (count == null) {
+                    pairs.put(key, Integer.valueOf(1));
+                } else {
+                    pairs.put(key, Integer.valueOf(count.intValue() + 1));
+                }
+            }
+        }
+        return pairs;
+    }
+
+    private JsonElement reasoningViewEdges(JsonElement perception) {
+        JsonElement parsed = this.nested(perception);
+        if (parsed == null || parsed.isJsonNull() || !parsed.isJsonObject()) {
+            return JsonNull.INSTANCE;
+        }
+        JsonElement observation = parsed.getAsJsonObject().get("observation");
+        if (observation == null || !observation.isJsonObject()) {
+            return JsonNull.INSTANCE;
+        }
+        JsonElement reasoningView = observation.getAsJsonObject().get("reasoningView");
+        if (reasoningView == null || !reasoningView.isJsonObject()) {
+            return JsonNull.INSTANCE;
+        }
+        JsonElement edges = reasoningView.getAsJsonObject().get("edges");
+        if (edges == null) {
+            return JsonNull.INSTANCE;
+        }
+        return this.nested(edges);
+    }
+
+    private String edgePairKey(String fromFactId, String toFactId) {
+        return fromFactId + "\t" + toFactId;
+    }
+
+    private void assertPerceptionGraph(Map<String, Integer> expected, JsonArray rows) {
+        Set<String> seen = new HashSet<String>();
+        int i = 0;
+        while (i < rows.size()) {
+            JsonObject row = rows.get(i).getAsJsonObject();
+            String from = this.readId(row.get(SystemAnalysisObservability.FIELD_FROM_FACT_ID));
+            String to = this.readId(row.get(SystemAnalysisObservability.FIELD_TO_FACT_ID));
+            String key = this.edgePairKey(from, to);
+            Assertions.assertTrue(
+                    expected.containsKey(key),
+                    "chart extra edge pair " + from + " -> " + to);
+            seen.add(key);
+            JsonElement countElement = row.get("count");
+            Assertions.assertNotNull(countElement, "chart count " + from + " -> " + to);
+            Assertions.assertEquals(
+                    expected.get(key).intValue(),
+                    countElement.getAsInt(),
+                    "instance count " + from + " -> " + to);
+            i = i + 1;
+        }
+        for (Map.Entry<String, Integer> entry : expected.entrySet()) {
+            Assertions.assertTrue(
+                    seen.contains(entry.getKey()),
+                    "chart missing source edge pair " + entry.getKey().replace("\t", " -> "));
+        }
+        Assertions.assertEquals(
+                expected.size(),
+                seen.size(),
+                "unfiltered perception graph edge-pair identities");
     }
 
     private int expectedStepRowCount(SourceRecords source) {

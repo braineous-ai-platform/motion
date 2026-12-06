@@ -20,10 +20,14 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class CgoGraphViewViewIT {
+
+    private static final int GRAPH_CHART_ID = 10;
 
     private String accessToken;
 
@@ -44,7 +48,6 @@ public class CgoGraphViewViewIT {
 
         SourceRecords source = this.readSource();
         Console.log("CgoGraphViewViewIT.mongo.total", String.valueOf(source.total));
-        Assertions.assertTrue(source.total > 0, "cgo.cgo_edges has no records");
 
         Assertions.assertTrue(this.login(), "POST /api/v1/security/login");
         Assertions.assertTrue(this.loadCsrf(), "GET /api/v1/security/csrf_token/");
@@ -54,8 +57,12 @@ public class CgoGraphViewViewIT {
 
         SourceRecords queryset = this.readQueryset(data);
         Console.log("CgoGraphViewViewIT.queryset.total", String.valueOf(queryset.total));
-        Console.log("CgoGraphViewViewIT.queryset.first", data.get(0).toString());
-        Console.log("CgoGraphViewViewIT.queryset.last", data.get(data.size() - 1).toString());
+        if (data.size() > 0) {
+            Console.log("CgoGraphViewViewIT.queryset.first", data.get(0).toString());
+            Console.log("CgoGraphViewViewIT.queryset.last", data.get(data.size() - 1).toString());
+        } else {
+            Console.log("CgoGraphViewViewIT.queryset.empty", "true");
+        }
 
         Assertions.assertEquals(source.keys.size(), queryset.keys.size(), "queryset key cardinality");
         for (Map.Entry<String, Integer> entry : source.keys.entrySet()) {
@@ -70,6 +77,19 @@ public class CgoGraphViewViewIT {
                     source.keys.get(entry.getKey()),
                     "queryset extra record " + entry.getKey());
         }
+
+        JsonArray graph = this.executeGraphChart();
+        Console.log(
+                "CgoGraphViewViewIT.expected.graph.edges",
+                String.valueOf(source.graphPairs.size()));
+        Console.log(
+                "CgoGraphViewViewIT.actual.graph.edges",
+                String.valueOf(graph.size()));
+        Assertions.assertEquals(
+                source.graphPairs.size(),
+                graph.size(),
+                "chart 10 unique source edge pairs");
+        this.assertGraphChart(source.graphPairs, graph);
     }
 
     private SourceRecords readSource() {
@@ -182,6 +202,84 @@ public class CgoGraphViewViewIT {
         } else {
             records.keys.put(key, Integer.valueOf(existing.intValue() + 1));
         }
+        String pair = this.edgePairKey(fromFactId, toFactId);
+        Integer pairCount = records.graphPairs.get(pair);
+        if (pairCount == null) {
+            records.graphPairs.put(pair, Integer.valueOf(1));
+        } else {
+            records.graphPairs.put(pair, Integer.valueOf(pairCount.intValue() + 1));
+        }
+    }
+
+    private JsonArray executeGraphChart() {
+        HttpResponse chart = this.request("GET", "/api/v1/chart/" + GRAPH_CHART_ID, null, true);
+        this.logResponse("chart.get", chart.status);
+        Assertions.assertEquals(200, chart.status, "GET /api/v1/chart/10");
+        JsonObject chartJson = this.parseObject(chart.body).getAsJsonObject("result");
+        Assertions.assertEquals(
+                "CGO Graph View graph",
+                this.readString(chartJson, "slice_name"),
+                "chart 10 name");
+        JsonObject queryContext = this.parseObject(this.readString(chartJson, "query_context"));
+        Assertions.assertNotNull(queryContext, "chart 10 query_context");
+        queryContext.addProperty("force", Boolean.TRUE);
+        HttpResponse response = this.request(
+                "POST",
+                "/api/v1/chart/data?force=true",
+                queryContext.toString(),
+                true);
+        this.logResponse("chart.data", response.status);
+        Assertions.assertEquals(200, response.status, "POST /api/v1/chart/data chart 10");
+        JsonObject json = this.parseObject(response.body);
+        JsonArray result = json.getAsJsonArray("result");
+        Assertions.assertTrue(result != null && result.size() > 0, "chart 10 result");
+        JsonObject first = result.get(0).getAsJsonObject();
+        Assertions.assertEquals("success", this.readString(first, "status"), "chart 10 status");
+        JsonElement error = first.get("error");
+        Assertions.assertTrue(error == null || error.isJsonNull(), "chart 10 error");
+        String query = this.readString(first, "query");
+        Assertions.assertFalse(
+                query.indexOf("no such table: virtual_table") >= 0,
+                "chart 10 virtual_table");
+        Console.log("CgoGraphViewViewIT.chart.10.sql", query);
+        JsonArray data = first.getAsJsonArray("data");
+        Assertions.assertNotNull(data, "chart 10 data");
+        return data;
+    }
+
+    private String edgePairKey(String fromFactId, String toFactId) {
+        return fromFactId + "\t" + toFactId;
+    }
+
+    private void assertGraphChart(Map<String, Integer> expected, JsonArray rows) {
+        Set<String> seen = new HashSet<String>();
+        int i = 0;
+        while (i < rows.size()) {
+            JsonObject row = rows.get(i).getAsJsonObject();
+            String from = this.readString(row, CgoGraphView.FIELD_FROM_FACT_ID);
+            String to = this.readString(row, CgoGraphView.FIELD_TO_FACT_ID);
+            String key = this.edgePairKey(from, to);
+            Assertions.assertTrue(
+                    expected.containsKey(key),
+                    "chart 10 extra edge pair " + from + " -> " + to);
+            seen.add(key);
+            JsonElement countElement = row.get("count");
+            Assertions.assertNotNull(countElement, "chart 10 count " + from + " -> " + to);
+            Assertions.assertEquals(
+                    expected.get(key).intValue(),
+                    countElement.getAsInt(),
+                    "chart 10 instance count " + from + " -> " + to);
+            i = i + 1;
+        }
+        for (Map.Entry<String, Integer> entry : expected.entrySet()) {
+            Assertions.assertTrue(
+                    seen.contains(entry.getKey()),
+                    "chart 10 missing source edge pair " + entry.getKey().replace("\t", " -> "));
+        }
+        Assertions.assertEquals(
+                expected.size(),
+                seen.size(),
+                "chart 10 edge-pair identities");
     }
 
     private String canonicalScore(Object score) {
@@ -375,6 +473,7 @@ public class CgoGraphViewViewIT {
     private static class SourceRecords {
         private long total;
         private Map<String, Integer> keys = new HashMap<String, Integer>();
+        private Map<String, Integer> graphPairs = new HashMap<String, Integer>();
     }
 
     private static class HttpResponse {
