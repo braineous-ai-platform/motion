@@ -9,12 +9,12 @@
     "refresh_frequency": 60
   },
   "pymongosql": {
-    "version": "0.7.4-braineous.1",
-    "tag": "0.7.4-braineous.1",
-    "commit": "0e4533cf592d7276319f0e0f43ff0b1efe839da4",
-    "repository": "https://github.com/braineous-ai-platform/PyMongoSQL",
-    "requirement": "pymongosql @ git+https://github.com/braineous-ai-platform/PyMongoSQL.git@0.7.4-braineous.1",
-    "persist": "tagged-source-overlay",
+    "version": "0.7.4",
+    "upstream": "https://github.com/passren/PyMongoSQL",
+    "upstream_tag": "0.7.4",
+    "upstream_commit": "0b30118da2662282c7f6cbc6e2a023cfdb6d8de4",
+    "persist": "upstream-source-overlay-plus-local-patch",
+    "patch": "motion-mox/baseline/patches/empty-result-virtual_table.patch",
     "dockerfile": "motion-mox/baseline/Dockerfile.gate2b",
     "vendor": "motion-mox/baseline/vendor/pymongosql",
     "script": "motion-mox/baseline/persist-pymongosql.sh",

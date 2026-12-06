@@ -1,2 +1,5 @@
-# MOX V1 baseline. Braineous PyMongoSQL pin for superset-gate2b.
-pymongosql @ git+https://github.com/braineous-ai-platform/PyMongoSQL.git@0.7.4-braineous.1
+# MOX V1. Runtime is a vendor overlay of upstream PyMongoSQL 0.7.4
+# plus the local empty-result virtual_table patch.
+# Not a pip git install. Not a Braineous fork pin.
+# upstream=https://github.com/passren/PyMongoSQL/tree/0.7.4
+# patch=motion-mox/baseline/patches/empty-result-virtual_table.patch

@@ -1,0 +1,121 @@
+diff --git a/pymongosql/sql/builder.py b/pymongosql/sql/builder.py
+index d9dff9d..42b0634 100644
+--- a/pymongosql/sql/builder.py
++++ b/pymongosql/sql/builder.py
+@@ -132,8 +132,70 @@ class ExecutionPlanBuilder:
+ 
+         # Now build and validate
+         plan = builder.build()
++        if getattr(plan, "is_aggregate_query", False) and not plan.projection_stage:
++            derived = ExecutionPlanBuilder._projection_from_single_mongo_project(
++                plan.aggregate_pipeline
++            )
++            if derived:
++                plan.projection_stage = derived
+         return plan
+ 
++    _SCHEMA_PRESERVING_AFTER_PROJECT = frozenset({"$sort", "$skip", "$limit", "$match"})
++
++    @staticmethod
++    def _projection_from_single_mongo_project(aggregate_pipeline: Optional[str]) -> Dict[str, int]:
++        """Derive ResultSet column metadata from one explicit Mongo $project.
++
++        Approved shape: exactly one inclusion/computed $project, followed only
++        by schema-preserving stages ($sort, $skip, $limit, $match). Exclusion-only
++        projections are rejected. _id is included unless explicitly excluded.
++        Multiple $project stages are not combined.
++        """
++        if not aggregate_pipeline:
++            return {}
++
++        try:
++            pipeline = json.loads(aggregate_pipeline)
++        except (TypeError, json.JSONDecodeError):
++            return {}
++
++        if not isinstance(pipeline, list):
++            return {}
++
++        project_indexes = [
++            i for i, stage in enumerate(pipeline) if isinstance(stage, dict) and "$project" in stage
++        ]
++        if len(project_indexes) != 1:
++            return {}
++
++        project_index = project_indexes[0]
++        for stage in pipeline[project_index + 1 :]:
++            if not isinstance(stage, dict) or len(stage) != 1:
++                return {}
++            operator = next(iter(stage))
++            if operator not in ExecutionPlanBuilder._SCHEMA_PRESERVING_AFTER_PROJECT:
++                return {}
++
++        spec = pipeline[project_index].get("$project")
++        if not isinstance(spec, dict):
++            return {}
++
++        derived: Dict[str, int] = {}
++        id_explicitly_excluded = False
++        for field_name, value in spec.items():
++            if value == 0 or value is False:
++                if field_name == "_id":
++                    id_explicitly_excluded = True
++                continue
++            derived[field_name] = 1
++
++        if not derived:
++            return {}
++
++        if not id_explicitly_excluded and "_id" not in derived:
++            derived["_id"] = 1
++        return derived
++
+     @staticmethod
+     def _build_sql_aggregate_plan(parse_result: "QueryParseResult") -> "QueryExecutionPlan":
+         """Build an aggregate execution plan from SQL aggregate functions like COUNT(*), SUM(), etc."""
+diff --git a/pymongosql/superset_mongodb/executor.py b/pymongosql/superset_mongodb/executor.py
+index f7090bc..de966bf 100644
+--- a/pymongosql/superset_mongodb/executor.py
++++ b/pymongosql/superset_mongodb/executor.py
+@@ -63,7 +63,10 @@ class SupersetExecution(StandardQueryExecution):
+         _logger.debug(f"Stage 1: Executing MongoDB subquery: {mongo_query}")
+ 
+         mongo_execution_plan = self._parse_sql(mongo_query)
+-        mongo_result = self._execute_find_plan(mongo_execution_plan, connection)
++        if getattr(mongo_execution_plan, "is_aggregate_query", False):
++            mongo_result = self._execute_aggregate_plan(mongo_execution_plan, connection)
++        else:
++            mongo_result = self._execute_find_plan(mongo_execution_plan, connection)
+ 
+         # Extract result set from MongoDB
+         mongo_result_set = ResultSet(
+@@ -101,7 +104,14 @@ class SupersetExecution(StandardQueryExecution):
+                 querydb_query = context.query
+                 table_name = "virtual_table"
+ 
+-            query_db.insert_records(table_name, mongo_dicts)
++            schema = None
++            if not mongo_dicts and mongo_result_set.description:
++                schema = {
++                    desc[0]: "TEXT"
++                    for desc in mongo_result_set.description
++                    if desc and desc[0]
++                }
++            query_db.insert_records(table_name, mongo_dicts, schema=schema)
+ 
+             # Execute outer query against intermediate DB
+             _logger.debug(f"Stage 2: Executing QueryDBSQLite query: {querydb_query}")
+diff --git a/pymongosql/superset_mongodb/query_db_sqlite.py b/pymongosql/superset_mongodb/query_db_sqlite.py
+index 5e3d356..30e3bf8 100644
+--- a/pymongosql/superset_mongodb/query_db_sqlite.py
++++ b/pymongosql/superset_mongodb/query_db_sqlite.py
+@@ -152,6 +152,9 @@ class QueryDBSQLite(QueryDatabase):
+             Number of records inserted
+         """
+         if not records:
++            if schema:
++                if table_name not in self._tables:
++                    self.create_table(table_name, schema)
+             return 0
+ 
+         conn = self._ensure_connection()

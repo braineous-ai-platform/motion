@@ -6,16 +6,17 @@
     "image": "superset-gate2b-tpl:local"
   },
   "pymongosql_pin": {
-    "version": "0.7.4-braineous.1",
-    "tag": "0.7.4-braineous.1",
-    "commit": "0e4533cf592d7276319f0e0f43ff0b1efe839da4",
-    "repository": "https://github.com/braineous-ai-platform/PyMongoSQL",
-    "requirement": "pymongosql @ git+https://github.com/braineous-ai-platform/PyMongoSQL.git@0.7.4-braineous.1",
+    "version": "0.7.4",
+    "upstream": "https://github.com/passren/PyMongoSQL",
+    "upstream_tag": "0.7.4",
+    "upstream_commit": "0b30118da2662282c7f6cbc6e2a023cfdb6d8de4",
+    "persist": "upstream-source-overlay-plus-local-patch",
+    "patch": "motion-mox/baseline/patches/empty-result-virtual_table.patch",
     "live_installed": {
-      "version": "0.7.4-braineous.1",
-      "method": "tagged-source-overlay",
-      "tag": "0.7.4-braineous.1",
-      "commit": "0e4533cf592d7276319f0e0f43ff0b1efe839da4",
+      "version": "0.7.4",
+      "method": "upstream-source-overlay-plus-local-patch",
+      "upstream_tag": "0.7.4",
+      "upstream_commit": "0b30118da2662282c7f6cbc6e2a023cfdb6d8de4",
       "empty_result_correction_present": true,
       "image_local": "superset-gate2b-tpl:local",
       "image_verify": "superset-gate2b-tpl:mox-v1-verify"

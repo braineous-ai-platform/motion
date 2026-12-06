@@ -1,10 +1,11 @@
-repository=https://github.com/braineous-ai-platform/PyMongoSQL
 upstream=https://github.com/passren/PyMongoSQL
-tag=0.7.4-braineous.1
-commit=0e4533cf592d7276319f0e0f43ff0b1efe839da4
+upstream_tag=0.7.4
+upstream_commit=0b30118da2662282c7f6cbc6e2a023cfdb6d8de4
 package=pymongosql
-runtime_version=0.7.4-braineous.1
+runtime_version=0.7.4
 license=MIT
 copyright=Copyright (c) 2025 Peng Ren
 license_file=vendor/LICENSE
-note=Published tagged source overlay. Original MIT LICENSE preserved. Release version unchanged. Not a wheel rebuild.
+patch=motion-mox/baseline/patches/empty-result-virtual_table.patch
+patch_files=pymongosql/sql/builder.py,pymongosql/superset_mongodb/executor.py,pymongosql/superset_mongodb/query_db_sqlite.py
+note=Deployment overlay is upstream 0.7.4 plus a local empty-result virtual_table patch. Original MIT LICENSE preserved. Not installed from the Braineous fork. The published fork repository is retained and is not a runtime or deploy dependency. Not a wheel rebuild. Release version unchanged.
