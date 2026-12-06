@@ -1,0 +1,10 @@
+repository=https://github.com/braineous-ai-platform/PyMongoSQL
+upstream=https://github.com/passren/PyMongoSQL
+tag=0.7.4-braineous.1
+commit=0e4533cf592d7276319f0e0f43ff0b1efe839da4
+package=pymongosql
+runtime_version=0.7.4-braineous.1
+license=MIT
+copyright=Copyright (c) 2025 Peng Ren
+license_file=vendor/LICENSE
+note=Published tagged source overlay. Original MIT LICENSE preserved. Release version unchanged. Not a wheel rebuild.

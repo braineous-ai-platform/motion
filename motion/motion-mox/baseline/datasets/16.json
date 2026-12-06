@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-11-29T22:09:03.943734",
+  "database": 4,
+  "database_name": "motion-analysis-observability",
+  "id": 16,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "SELECT * FROM analysis_observability.aggregate('[{\"$project\":{\"_id\":1,\"analysisId\":1,\"parsed\":{\"$function\":{\"body\":\"function(s){if(s==null)return null;if(typeof s===\\\"object\\\")return s;try{return JSON.parse(s);}catch(e){return null;}}\",\"args\":[\"$cognitiveResultJson\"],\"lang\":\"js\"}}}},{\"$unwind\":{\"path\":\"$parsed.stepResults\",\"preserveNullAndEmptyArrays\":true}},{\"$project\":{\"_id\":1,\"analysisId\":1,\"id\":\"$parsed.stepResults.id\",\"ok\":\"$parsed.stepResults.queryResult.ok\",\"why\":\"$parsed.stepResults.queryResult.why\"}}]','{}')",
+  "table_name": "system_analysis_cognitive_steps",
+  "uuid": "4e14bf5f-79e7-4bcc-b344-cd6642bf4388"
+}

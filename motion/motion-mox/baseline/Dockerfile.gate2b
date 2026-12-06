@@ -1,0 +1,4 @@
+# Persist tagged PyMongoSQL onto the existing gate2b image.
+# Does not rebuild PyMongoSQL. Does not change the release version.
+FROM superset-gate2b-tpl:local
+COPY vendor/pymongosql /app/.venv/lib/python3.10/site-packages/pymongosql

@@ -1,0 +1,18 @@
+{
+  "changed_on": null,
+  "dashboards": [
+    {
+      "id": 7,
+      "title": "System Analysis Observability"
+    }
+  ],
+  "datasource_id": 13,
+  "datasource_name": "system_analysis_perception_edges",
+  "datasource_type": "table",
+  "id": 19,
+  "params": "{\"datasource\": \"13__table\", \"viz_type\": \"graph_chart\", \"source\": \"fromFactId\", \"target\": \"toFactId\", \"metric\": \"count\", \"adhoc_filters\": [], \"row_limit\": 10000, \"color_scheme\": \"supersetColors\", \"show_legend\": false, \"legendType\": \"scroll\", \"legendOrientation\": \"top\", \"layout\": \"force\", \"edgeSymbol\": \"none,arrow\", \"roam\": true, \"selectedMode\": \"single\", \"baseNodeSize\": 24, \"baseEdgeWidth\": 3, \"edgeLength\": 280, \"gravity\": 0.15, \"repulsion\": 2000, \"friction\": 0.2, \"draggable\": true}",
+  "query_context": "{\"datasource\": {\"id\": 13, \"type\": \"table\"}, \"force\": false, \"queries\": [{\"columns\": [\"fromFactId\", \"toFactId\"], \"metrics\": [\"count\"], \"filters\": [], \"row_limit\": 10000, \"orderby\": [], \"is_timeseries\": false}], \"form_data\": {\"datasource\": \"13__table\", \"viz_type\": \"graph_chart\", \"source\": \"fromFactId\", \"target\": \"toFactId\", \"metric\": \"count\", \"adhoc_filters\": [], \"row_limit\": 10000, \"color_scheme\": \"supersetColors\", \"show_legend\": false, \"legendType\": \"scroll\", \"legendOrientation\": \"top\", \"layout\": \"force\", \"edgeSymbol\": \"none,arrow\", \"roam\": true, \"selectedMode\": \"single\", \"baseNodeSize\": 24, \"baseEdgeWidth\": 3, \"edgeLength\": 280, \"gravity\": 0.15, \"repulsion\": 2000, \"friction\": 0.2, \"draggable\": true}, \"result_format\": \"json\", \"result_type\": \"full\"}",
+  "slice_name": "Perception",
+  "uuid": "a203f810-afe8-447f-bd94-6b4c1d16516b",
+  "viz_type": "graph_chart"
+}

@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-11-28T23:21:29.672158",
+  "database": 2,
+  "database_name": "cgo-tm-execution-results",
+  "id": 7,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "{% set tf = get_time_filter(strftime=\"%Y-%m-%dT%H:%M:%S.%fZ\", remove_filter=True) %}\n{% set t = url_param(\"T\") or tf.to_expr %}\nSELECT * FROM cgo_edges_observability.aggregate('[{\"$match\":{\"observedAt\":{\"$lte\":\"{{ t }}\"}}},{\"$sort\":{\"observedAt\":1}},{\"$group\":{\"_id\":\"$edgeId\",\"edgeId\":{\"$last\":\"$edgeId\"},\"fromFactId\":{\"$last\":\"$fromFactId\"},\"toFactId\":{\"$last\":\"$toFactId\"},\"operation\":{\"$last\":\"$operation\"},\"observedAt\":{\"$last\":\"$observedAt\"}}},{\"$match\":{\"operation\":{\"$in\":[\"ADD\",\"UPDATE\"]}}},{\"$project\":{\"_id\":0,\"edgeId\":1,\"fromFactId\":1,\"toFactId\":1,\"operation\":1,\"observedAt\":1}},{\"$sort\":{\"observedAt\":1}}]','{}')",
+  "table_name": "cgo_historical_view",
+  "uuid": "a2b87a8b-0b0e-47b8-bd1e-0997829ad50a"
+}

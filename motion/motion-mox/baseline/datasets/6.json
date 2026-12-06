@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-11-28T20:38:07.614299",
+  "database": 2,
+  "database_name": "cgo-tm-execution-results",
+  "id": 6,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "SELECT * FROM cgo_edges_observability.aggregate('[{\"$match\":{\"operation\":{\"$in\":[\"ADD\",\"UPDATE\",\"REMOVE\"]}}},{\"$project\":{\"_id\":0,\"edgeId\":1,\"fromFactId\":1,\"toFactId\":1,\"operation\":1,\"observedAt\":1}},{\"$sort\":{\"observedAt\":1}}]','{}')",
+  "table_name": "cgo_change_explorer",
+  "uuid": "4f07d1d3-14a8-4980-a929-6d064d268996"
+}

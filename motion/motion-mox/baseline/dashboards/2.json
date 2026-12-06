@@ -1,0 +1,15 @@
+{
+  "certification_details": null,
+  "certified_by": null,
+  "changed_on": "2026-11-26T21:31:23.259363",
+  "changed_on_utc": null,
+  "css": "\n.header-controls { display: none !important; }\n#slice_2-controls { display: none !important; }\n.header-title a { pointer-events: none; cursor: default; }\n",
+  "dashboard_title": "UC1 TM SUCCESS vs FAILURE",
+  "id": 2,
+  "json_metadata": "{\"default_filters\": \"{}\", \"timed_refresh_immune_slices\": [], \"expanded_slices\": {}, \"refresh_frequency\": 0, \"color_scheme\": \"\", \"label_colors\": {}, \"shared_label_colors\": [], \"map_label_colors\": {}, \"color_scheme_domain\": [], \"cross_filters_enabled\": true}",
+  "position_json": "{\"DASHBOARD_VERSION_KEY\": \"v2\", \"ROOT_ID\": {\"children\": [\"GRID_ID\"], \"id\": \"ROOT_ID\", \"type\": \"ROOT\"}, \"GRID_ID\": {\"children\": [\"ROW-sf\"], \"id\": \"GRID_ID\", \"type\": \"GRID\"}, \"ROW-sf\": {\"children\": [\"CHART-sf\"], \"id\": \"ROW-sf\", \"meta\": {\"background\": \"BACKGROUND_TRANSPARENT\"}, \"type\": \"ROW\"}, \"CHART-sf\": {\"children\": [], \"id\": \"CHART-sf\", \"meta\": {\"chartId\": 2, \"height\": 50, \"sliceName\": \"UC1 TM SUCCESS vs FAILURE (ok)\", \"uuid\": \"a281a362-5bd0-4939-b8fd-636374e157dc\", \"width\": 12, \"hideChartControls\": true}, \"type\": \"CHART\"}}",
+  "published": true,
+  "slug": null,
+  "url": "/superset/dashboard/2/",
+  "uuid": "a819068c-9010-4453-96ed-e8bfd0050b8e"
+}

@@ -1,0 +1,18 @@
+{
+  "changed_on": null,
+  "dashboards": [
+    {
+      "id": 4,
+      "title": "CGO Historical View"
+    }
+  ],
+  "datasource_id": 7,
+  "datasource_name": "cgo_historical_view",
+  "datasource_type": "table",
+  "id": 7,
+  "params": "{\"datasource\": \"7__table\", \"viz_type\": \"table\", \"query_mode\": \"raw\", \"all_columns\": [\"edgeId\", \"fromFactId\", \"toFactId\", \"operation\", \"observedAt\"], \"groupby\": [], \"metrics\": [], \"percent_metrics\": [], \"adhoc_filters\": [], \"order_by_cols\": [], \"row_limit\": 10000, \"server_pagination\": false, \"include_search\": true, \"show_cell_bars\": false, \"align_pn\": false, \"color_pn\": false}",
+  "query_context": "{\"datasource\": {\"id\": 7, \"type\": \"table\"}, \"force\": false, \"queries\": [{\"columns\": [\"edgeId\", \"fromFactId\", \"toFactId\", \"operation\", \"observedAt\"], \"metrics\": [], \"filters\": [], \"row_limit\": 10000, \"orderby\": [], \"is_timeseries\": false}], \"form_data\": {\"datasource\": \"7__table\", \"viz_type\": \"table\", \"query_mode\": \"raw\", \"all_columns\": [\"edgeId\", \"fromFactId\", \"toFactId\", \"operation\", \"observedAt\"], \"groupby\": [], \"metrics\": [], \"percent_metrics\": [], \"adhoc_filters\": [], \"order_by_cols\": [], \"row_limit\": 10000, \"server_pagination\": false, \"include_search\": true, \"show_cell_bars\": false, \"align_pn\": false, \"color_pn\": false}, \"result_format\": \"json\", \"result_type\": \"full\"}",
+  "slice_name": "CGO Historical View",
+  "uuid": "ee95f1de-2736-49af-a910-5ad74c6bbe52",
+  "viz_type": "table"
+}

@@ -1,0 +1,545 @@
+{
+  "captured_at": "2026-12-06T20:37:33Z",
+  "superset": {
+    "url": "http://localhost:8099",
+    "container": "superset-gate2b",
+    "image": "superset-gate2b-tpl:local"
+  },
+  "pymongosql_pin": {
+    "version": "0.7.4-braineous.1",
+    "tag": "0.7.4-braineous.1",
+    "commit": "0e4533cf592d7276319f0e0f43ff0b1efe839da4",
+    "repository": "https://github.com/braineous-ai-platform/PyMongoSQL",
+    "requirement": "pymongosql @ git+https://github.com/braineous-ai-platform/PyMongoSQL.git@0.7.4-braineous.1",
+    "live_installed": {
+      "version": "0.7.4-braineous.1",
+      "method": "tagged-source-overlay",
+      "tag": "0.7.4-braineous.1",
+      "commit": "0e4533cf592d7276319f0e0f43ff0b1efe839da4",
+      "empty_result_correction_present": true,
+      "image_local": "superset-gate2b-tpl:local",
+      "image_verify": "superset-gate2b-tpl:mox-v1-verify"
+    }
+  },
+  "f1_f6": {
+    "2": "F1 TM SUCCESS vs FAILURE",
+    "3": "F2 CGO Change Explorer",
+    "4": "F3 CGO Historical View",
+    "5": "F4 CGO Graph View NOW",
+    "6": "F5 TM Complete Execution Evidence",
+    "7": "F6 System Analysis Observability"
+  },
+  "landing": {
+    "dashboard_id": 8,
+    "slug": "mox",
+    "title": "MOX",
+    "standalone": 1,
+    "url": "http://localhost:8099/superset/dashboard/mox/?standalone=1",
+    "refresh_frequency": 60,
+    "grid_children": [
+      "HEADER-tm",
+      "ROW-tm",
+      "HEADER-cgo",
+      "ROW-cgo",
+      "HEADER-motion",
+      "ROW-motion",
+      "MARKDOWN-f6"
+    ],
+    "headers": [
+      {
+        "id": "HEADER-cgo",
+        "text": "Cognitive Graph"
+      },
+      {
+        "id": "HEADER-motion",
+        "text": "System Analysis"
+      },
+      {
+        "id": "HEADER-tm",
+        "text": "Transaction Manager"
+      }
+    ],
+    "charts": [
+      {
+        "id": "CHART-25",
+        "chartId": 25,
+        "sliceName": "Transaction Outcomes",
+        "sliceNameOverride": "Transaction Outcomes",
+        "height": 38,
+        "width": 6,
+        "hideChartControls": true
+      },
+      {
+        "id": "CHART-26",
+        "chartId": 26,
+        "sliceName": "Complete Execution Evidence",
+        "sliceNameOverride": "Complete Execution Evidence",
+        "height": 38,
+        "width": 6,
+        "hideChartControls": true
+      },
+      {
+        "id": "CHART-27",
+        "chartId": 27,
+        "sliceName": "Change",
+        "sliceNameOverride": "Change",
+        "height": 32,
+        "width": 4,
+        "hideChartControls": true
+      },
+      {
+        "id": "CHART-28",
+        "chartId": 28,
+        "sliceName": "Historical",
+        "sliceNameOverride": "Historical",
+        "height": 32,
+        "width": 4,
+        "hideChartControls": true
+      },
+      {
+        "id": "CHART-29",
+        "chartId": 29,
+        "sliceName": "Now",
+        "sliceNameOverride": "Now",
+        "height": 32,
+        "width": 4,
+        "hideChartControls": true
+      },
+      {
+        "id": "CHART-30",
+        "chartId": 30,
+        "sliceName": "Perception",
+        "sliceNameOverride": "Perception",
+        "height": 40,
+        "width": 12,
+        "hideChartControls": true
+      }
+    ],
+    "sections_expected": [
+      "Transaction Manager",
+      "Cognitive Graph",
+      "System Analysis"
+    ]
+  },
+  "fingerprints": {
+    "2": {
+      "id": 2,
+      "title": "UC1 TM SUCCESS vs FAILURE",
+      "slug": null,
+      "uuid": "a819068c-9010-4453-96ed-e8bfd0050b8e",
+      "changed_on": "2026-11-26T21:31:23.259363",
+      "md5_position_metadata_css": "6b55957e0329250d06a3eabc2fce26b2",
+      "refresh_frequency": 0,
+      "published": true,
+      "url": "/superset/dashboard/2/",
+      "lock_md5": "efdb2c59a3acc51d559b904ff8407e6a"
+    },
+    "3": {
+      "id": 3,
+      "title": "CGO Change Explorer",
+      "slug": null,
+      "uuid": "ac59ab9d-017c-4093-80a6-88abd2dec316",
+      "changed_on": "2026-11-28T21:12:28.527337",
+      "md5_position_metadata_css": "1e496d1d64859d96b7b8bfb7c9a770ed",
+      "refresh_frequency": 0,
+      "published": true,
+      "url": "/superset/dashboard/3/",
+      "lock_md5": "1f807b2a8c45a4da7c02319c48e262aa"
+    },
+    "4": {
+      "id": 4,
+      "title": "CGO Historical View",
+      "slug": null,
+      "uuid": "6817639c-10c5-453a-8ab5-bea41d898fa6",
+      "changed_on": "2026-11-28T23:23:10.296303",
+      "md5_position_metadata_css": "30f972b8700a829c9f8c08dac1ef54b0",
+      "refresh_frequency": 0,
+      "published": true,
+      "url": "/superset/dashboard/4/",
+      "lock_md5": "778b26ea66ea590ac33a60f1e1924e6f"
+    },
+    "5": {
+      "id": 5,
+      "title": "CGO Graph View",
+      "slug": null,
+      "uuid": "b8b369b3-05a6-489f-aa8d-ccc8c06d1967",
+      "changed_on": "2026-11-29T01:58:52.914267",
+      "md5_position_metadata_css": "ef5ff0b83be83d54c28f7a0be5905ab2",
+      "refresh_frequency": 0,
+      "published": true,
+      "url": "/superset/dashboard/5/",
+      "lock_md5": "9223f80e1cd0dc8e96f66fde186a16c5"
+    },
+    "6": {
+      "id": 6,
+      "title": "TM Complete Execution Evidence",
+      "slug": null,
+      "uuid": "9b0b1ddb-9465-4ad7-ab69-8fe263e2372b",
+      "changed_on": "2026-11-29T21:29:14.835798",
+      "md5_position_metadata_css": "a10d73433b297b927c22ef49c7dfd046",
+      "refresh_frequency": 0,
+      "published": true,
+      "url": "/superset/dashboard/6/",
+      "lock_md5": "98b7c8c2480d7842da3878eaddbcc3a4"
+    },
+    "7": {
+      "id": 7,
+      "title": "System Analysis Observability",
+      "slug": null,
+      "uuid": "1cc7458e-7531-40e8-851c-27b829c1d5f8",
+      "changed_on": "2026-11-29T22:22:41.079655",
+      "md5_position_metadata_css": "de6e69186391be19ef811228fec81486",
+      "refresh_frequency": 0,
+      "published": true,
+      "url": "/superset/dashboard/7/",
+      "lock_md5": "326a362a8a7012a1f26a224beca86c40"
+    },
+    "8": {
+      "id": 8,
+      "title": "MOX",
+      "slug": "mox",
+      "uuid": "cb7edc26-7038-43c7-88a4-d3965e0299e0",
+      "changed_on": "2026-12-02T00:40:13.284934",
+      "md5_position_metadata_css": "5b994663270513129da38d1647ed5e91",
+      "refresh_frequency": 60,
+      "published": true,
+      "url": "/superset/dashboard/mox/",
+      "lock_md5": "cf572d9a925086374a0c31ea80c8ae95"
+    }
+  },
+  "landing_charts": [
+    {
+      "id": 25,
+      "slice_name": "Transaction Outcomes",
+      "viz_type": "echarts_timeseries_bar",
+      "datasource_id": 4,
+      "datasource_name_text": "tm_observability_ok_counts",
+      "dashboards": [
+        {
+          "id": 8,
+          "title": "MOX"
+        }
+      ],
+      "http": 200,
+      "status": "success",
+      "rowcount": 2,
+      "error": null,
+      "colnames": [
+        "result",
+        "FAILURE",
+        "SUCCESS"
+      ],
+      "virtual_table_error": false,
+      "query_head": "SELECT CASE WHEN ok THEN 'SUCCESS' ELSE 'FAILURE' END AS result, CASE WHEN ok THEN 'SUCCESS' ELSE 'FAILURE' END AS outcome, SUM(\"count\") AS tm_ok_count \nFROM (SELECT\n  *\nFROM tm_ob",
+      "meta_http": 200
+    },
+    {
+      "id": 26,
+      "slice_name": "Complete Execution Evidence",
+      "viz_type": "echarts_timeseries_bar",
+      "datasource_id": 9,
+      "datasource_name_text": "tm_complete_execution_evidence",
+      "dashboards": [
+        {
+          "id": 8,
+          "title": "MOX"
+        }
+      ],
+      "http": 200,
+      "status": "success",
+      "rowcount": 2,
+      "error": null,
+      "colnames": [
+        "result",
+        "FAILURE",
+        "SUCCESS"
+      ],
+      "virtual_table_error": false,
+      "query_head": "SELECT CASE WHEN JSON_EXTRACT(gateResult, '$.ok') = TRUE THEN 'SUCCESS' ELSE 'FAILURE' END AS result, CASE WHEN JSON_EXTRACT(gateResult, '$.ok') = TRUE THEN 'SUCCESS' ELSE 'FAILURE",
+      "meta_http": 200
+    },
+    {
+      "id": 27,
+      "slice_name": "Change",
+      "viz_type": "graph_chart",
+      "datasource_id": 6,
+      "datasource_name_text": "cgo_change_explorer",
+      "dashboards": [
+        {
+          "id": 8,
+          "title": "MOX"
+        }
+      ],
+      "http": 200,
+      "status": "success",
+      "rowcount": 72,
+      "error": null,
+      "colnames": [
+        "fromFactId",
+        "toFactId",
+        "count"
+      ],
+      "virtual_table_error": false,
+      "query_head": "SELECT \"fromFactId\" AS \"fromFactId\", \"toFactId\" AS \"toFactId\", COUNT(*) AS count \nFROM (SELECT\n  *\nFROM cgo_edges_observability.AGGREGATE(\n  '[{\"$match\":{\"operation\":{\"$in\":[\"ADD\",",
+      "meta_http": 200
+    },
+    {
+      "id": 28,
+      "slice_name": "Historical",
+      "viz_type": "graph_chart",
+      "datasource_id": 7,
+      "datasource_name_text": "cgo_historical_view",
+      "dashboards": [
+        {
+          "id": 8,
+          "title": "MOX"
+        }
+      ],
+      "http": 200,
+      "status": "success",
+      "rowcount": 72,
+      "error": null,
+      "colnames": [
+        "fromFactId",
+        "toFactId",
+        "count"
+      ],
+      "virtual_table_error": false,
+      "query_head": "SELECT \"fromFactId\" AS \"fromFactId\", \"toFactId\" AS \"toFactId\", COUNT(*) AS count \nFROM (SELECT\n  *\nFROM cgo_edges_observability.AGGREGATE(\n  '[{\"$match\":{\"observedAt\":{\"$lte\":\"None",
+      "meta_http": 200
+    },
+    {
+      "id": 29,
+      "slice_name": "Now",
+      "viz_type": "graph_chart",
+      "datasource_id": 8,
+      "datasource_name_text": "cgo_graph_view",
+      "dashboards": [
+        {
+          "id": 8,
+          "title": "MOX"
+        }
+      ],
+      "http": 200,
+      "status": "success",
+      "rowcount": 8,
+      "error": null,
+      "colnames": [
+        "fromFactId",
+        "toFactId",
+        "count"
+      ],
+      "virtual_table_error": false,
+      "query_head": "SELECT \"fromFactId\" AS \"fromFactId\", \"toFactId\" AS \"toFactId\", COUNT(*) AS count \nFROM (SELECT\n  *\nFROM cgo_edges.AGGREGATE(\n  '[{\"$project\":{\"_id\":0,\"attributes\":1,\"edgeId\":1,\"fro",
+      "meta_http": 200
+    },
+    {
+      "id": 30,
+      "slice_name": "Perception",
+      "viz_type": "graph_chart",
+      "datasource_id": 13,
+      "datasource_name_text": "system_analysis_perception_edges",
+      "dashboards": [
+        {
+          "id": 8,
+          "title": "MOX"
+        }
+      ],
+      "http": 200,
+      "status": "success",
+      "rowcount": 8,
+      "error": null,
+      "colnames": [
+        "fromFactId",
+        "toFactId",
+        "count"
+      ],
+      "virtual_table_error": false,
+      "query_head": "SELECT \"fromFactId\" AS \"fromFactId\", \"toFactId\" AS \"toFactId\", COUNT(*) AS count \nFROM (SELECT\n  *\nFROM analysis_observability.AGGREGATE(\n  '[{\"$project\":{\"_id\":1,\"analysisId\":1,\"e",
+      "meta_http": 200
+    }
+  ],
+  "drill_in": [
+    {
+      "from": "MARKDOWN-f2",
+      "href": "/superset/dashboard/3/?standalone=3",
+      "normalized": "/superset/dashboard/3/?standalone=3",
+      "http": 200,
+      "title": "CGO Change Explorer",
+      "ok": true
+    },
+    {
+      "from": "MARKDOWN-f3",
+      "href": "/superset/dashboard/4/?standalone=3",
+      "normalized": "/superset/dashboard/4/?standalone=3",
+      "http": 200,
+      "title": "CGO Historical View",
+      "ok": true
+    },
+    {
+      "from": "MARKDOWN-f4",
+      "href": "/superset/dashboard/5/?standalone=3",
+      "normalized": "/superset/dashboard/5/?standalone=3",
+      "http": 200,
+      "title": "CGO Graph View",
+      "ok": true
+    },
+    {
+      "from": "MARKDOWN-f5",
+      "href": "/superset/dashboard/6/?standalone=3",
+      "normalized": "/superset/dashboard/6/?standalone=3",
+      "http": 200,
+      "title": "TM Complete Execution Evidence",
+      "ok": true
+    },
+    {
+      "from": "MARKDOWN-f6",
+      "href": "/superset/dashboard/7/?standalone=2",
+      "normalized": "/superset/dashboard/7/?standalone=2",
+      "http": 200,
+      "title": "System Analysis Observability",
+      "ok": true
+    }
+  ],
+  "markdown_nodes": [
+    {
+      "id": "MARKDOWN-f2",
+      "code": "Observed cognitive activity.\n\n[View details](/superset/dashboard/3/?standalone=3)",
+      "meta": {
+        "code": "Observed cognitive activity.\n\n[View details](/superset/dashboard/3/?standalone=3)",
+        "height": 8,
+        "width": 4
+      }
+    },
+    {
+      "id": "MARKDOWN-f3",
+      "code": "Cognitive state at a selected time.\n\n[View details](/superset/dashboard/4/?standalone=3)",
+      "meta": {
+        "code": "Cognitive state at a selected time.\n\n[View details](/superset/dashboard/4/?standalone=3)",
+        "height": 8,
+        "width": 4
+      }
+    },
+    {
+      "id": "MARKDOWN-f4",
+      "code": "Current cognitive state.\n\n[View details](/superset/dashboard/5/?standalone=3)",
+      "meta": {
+        "code": "Current cognitive state.\n\n[View details](/superset/dashboard/5/?standalone=3)",
+        "height": 8,
+        "width": 4
+      }
+    },
+    {
+      "id": "MARKDOWN-f5",
+      "code": "[View details](/superset/dashboard/6/?standalone=3)",
+      "meta": {
+        "code": "[View details](/superset/dashboard/6/?standalone=3)",
+        "height": 5,
+        "width": 6
+      }
+    },
+    {
+      "id": "MARKDOWN-f6",
+      "code": "Observed facts and their relationships across recorded Perceptions.\n\n[View details](/superset/dashboard/7/?standalone=2)",
+      "meta": {
+        "code": "Observed facts and their relationships across recorded Perceptions.\n\n[View details](/superset/dashboard/7/?standalone=2)",
+        "height": 8,
+        "width": 12
+      }
+    }
+  ],
+  "datasets": {
+    "4": {
+      "id": 4,
+      "table_name": "tm_observability_ok_counts",
+      "sql": "SELECT * FROM tm_observability.aggregate('[{\"$match\":{\"ok\":{\"$type\":\"bool\"}}},{\"$group\":{\"_id\":\"$ok\",\"count\":{\"$sum\":1}}},{\"$project\":{\"_id\":0,\"ok\":\"$_id\",\"count\":1}}]','{}')",
+      "database": "cgo-tm-execution-results"
+    },
+    "6": {
+      "id": 6,
+      "table_name": "cgo_change_explorer",
+      "sql": "SELECT * FROM cgo_edges_observability.aggregate('[{\"$match\":{\"operation\":{\"$in\":[\"ADD\",\"UPDATE\",\"REMOVE\"]}}},{\"$project\":{\"_id\":0,\"edgeId\":1,\"fromFactId\":1,\"toFactId\":1,\"operation\":1,\"observedAt\":1}},{\"$sort\":{\"observedAt\":1}}]','{}')",
+      "database": "cgo-tm-execution-results"
+    },
+    "7": {
+      "id": 7,
+      "table_name": "cgo_historical_view",
+      "sql": "{% set tf = get_time_filter(strftime=\"%Y-%m-%dT%H:%M:%S.%fZ\", remove_filter=True) %}\n{% set t = url_param(\"T\") or tf.to_expr %}\nSELECT * FROM cgo_edges_observability.aggregate('[{\"$match\":{\"observedAt\":{\"$lte\":\"{{ t }}\"}}},{\"$sort\":{\"observedAt\":1}},{\"$group\":{\"_id\":\"$edgeId\",\"edgeId\":{\"$last\":\"$edgeId\"},\"fromFactId\":{\"$last\":\"$fromFactId\"},\"toFactId\":{\"$last\":\"$toFactId\"},\"operation\":{\"$last\":\"$operation\"},\"observedAt\":{\"$last\":\"$observedAt\"}}},{\"$match\":{\"operation\":{\"$in\":[\"ADD\",\"UPDATE\"]}}},{\"$project\":{\"_id\":0,\"edgeId\":1,\"fromFactId\":1,\"toFactId\":1,\"operation\":1,\"observedAt\":1}},{\"$sort\":{\"observedAt\":1}}]','{}')",
+      "database": "cgo-tm-execution-results"
+    },
+    "8": {
+      "id": 8,
+      "table_name": "cgo_graph_view",
+      "sql": "SELECT * FROM cgo_edges.aggregate('[{\"$project\":{\"_id\":0,\"attributes\":1,\"edgeId\":1,\"fromFactId\":1,\"id\":1,\"mode\":1,\"score\":1,\"toFactId\":1}},{\"$sort\":{\"edgeId\":1}}]','{}')",
+      "database": "cgo-graph-now"
+    },
+    "9": {
+      "id": 9,
+      "table_name": "tm_complete_execution_evidence",
+      "sql": "SELECT * FROM tm.aggregate('[{\"$project\":{\"_id\":1,\"description\":1,\"stepResults\":1,\"commitOrder\":1,\"policyRef\":1,\"gateResult\":1}},{\"$sort\":{\"_id\":1}}]','{}')",
+      "database": "cgo-tm-execution-results"
+    },
+    "13": {
+      "id": 13,
+      "table_name": "system_analysis_perception_edges",
+      "sql": "SELECT * FROM analysis_observability.aggregate('[{\"$project\":{\"_id\":1,\"analysisId\":1,\"edges\":{\"$objectToArray\":\"$perception.observation.reasoningView.edges\"}}},{\"$unwind\":{\"path\":\"$edges\",\"preserveNullAndEmptyArrays\":true}},{\"$project\":{\"_id\":1,\"analysisId\":1,\"fromFactId\":\"$edges.v.fromFactId\",\"toFactId\":\"$edges.v.toFactId\",\"id\":\"$edges.v.id\",\"score\":\"$edges.v.score\",\"mode\":\"$edges.v.mode\"}}]','{}')",
+      "database": "motion-analysis-observability"
+    }
+  },
+  "databases": {
+    "2": {
+      "allow_run_async": false,
+      "backend": "mongodb",
+      "database_name": "cgo-tm-execution-results",
+      "engine_information": {
+        "disable_ssh_tunneling": false,
+        "supports_dynamic_catalog": false,
+        "supports_file_upload": true,
+        "supports_oauth2": false
+      },
+      "expose_in_sqllab": true,
+      "id": 2,
+      "sqlalchemy_uri": "mongodb://host.docker.internal:27017/cgo?mode=superset",
+      "sqlalchemy_uri_source": "mox-java-constant",
+      "uuid": "f4530005-d490-4898-a26d-55c99b6188c4"
+    },
+    "3": {
+      "allow_run_async": false,
+      "backend": "mongodb",
+      "database_name": "cgo-graph-now",
+      "engine_information": {
+        "disable_ssh_tunneling": false,
+        "supports_dynamic_catalog": false,
+        "supports_file_upload": true,
+        "supports_oauth2": false
+      },
+      "expose_in_sqllab": true,
+      "id": 3,
+      "sqlalchemy_uri": "mongodb://host.docker.internal:27018/cgo?mode=superset",
+      "sqlalchemy_uri_source": "mox-java-constant",
+      "uuid": "8f7d61e5-8750-4ba1-8b66-91673cb454a1"
+    },
+    "4": {
+      "allow_run_async": false,
+      "backend": "mongodb",
+      "database_name": "motion-analysis-observability",
+      "engine_information": {
+        "disable_ssh_tunneling": false,
+        "supports_dynamic_catalog": false,
+        "supports_file_upload": true,
+        "supports_oauth2": false
+      },
+      "expose_in_sqllab": true,
+      "id": 4,
+      "sqlalchemy_uri": "mongodb://host.docker.internal:27018/motion?mode=superset",
+      "sqlalchemy_uri_source": "mox-java-constant",
+      "uuid": "a1543db2-dda8-48c9-be60-0f936014e86e"
+    }
+  },
+  "now": {
+    "collection": "cgo.cgo_edges",
+    "mongo": "mongodb://localhost:27018",
+    "count": 8,
+    "empty_is_valid": true
+  }
+}

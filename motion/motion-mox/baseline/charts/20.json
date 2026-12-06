@@ -1,0 +1,18 @@
+{
+  "changed_on": null,
+  "dashboards": [
+    {
+      "id": 7,
+      "title": "System Analysis Observability"
+    }
+  ],
+  "datasource_id": 14,
+  "datasource_name": "system_analysis_cognitive_step_edges",
+  "datasource_type": "table",
+  "id": 20,
+  "params": "{\"datasource\": \"14__table\", \"viz_type\": \"graph_chart\", \"source\": \"fromStep\", \"target\": \"toStep\", \"metric\": \"count\", \"adhoc_filters\": [], \"row_limit\": 10000, \"color_scheme\": \"supersetColors\", \"show_legend\": false, \"legendType\": \"scroll\", \"legendOrientation\": \"top\", \"layout\": \"force\", \"edgeSymbol\": \"none,arrow\", \"roam\": true, \"selectedMode\": \"single\", \"baseNodeSize\": 24, \"baseEdgeWidth\": 3, \"edgeLength\": 280, \"gravity\": 0.15, \"repulsion\": 2000, \"friction\": 0.2, \"draggable\": true}",
+  "query_context": "{\"datasource\": {\"id\": 14, \"type\": \"table\"}, \"force\": false, \"queries\": [{\"columns\": [\"fromStep\", \"toStep\"], \"metrics\": [\"count\"], \"filters\": [], \"row_limit\": 10000, \"orderby\": [], \"is_timeseries\": false}], \"form_data\": {\"datasource\": \"14__table\", \"viz_type\": \"graph_chart\", \"source\": \"fromStep\", \"target\": \"toStep\", \"metric\": \"count\", \"adhoc_filters\": [], \"row_limit\": 10000, \"color_scheme\": \"supersetColors\", \"show_legend\": false, \"legendType\": \"scroll\", \"legendOrientation\": \"top\", \"layout\": \"force\", \"edgeSymbol\": \"none,arrow\", \"roam\": true, \"selectedMode\": \"single\", \"baseNodeSize\": 24, \"baseEdgeWidth\": 3, \"edgeLength\": 280, \"gravity\": 0.15, \"repulsion\": 2000, \"friction\": 0.2, \"draggable\": true}, \"result_format\": \"json\", \"result_type\": \"full\"}",
+  "slice_name": "Cognitive Commit Order",
+  "uuid": "cf758fb5-407b-4e84-8cc6-a11df8eba798",
+  "viz_type": "graph_chart"
+}

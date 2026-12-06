@@ -1,0 +1,15 @@
+{
+  "certification_details": null,
+  "certified_by": null,
+  "changed_on": "2026-11-28T23:23:10.296303",
+  "changed_on_utc": null,
+  "css": null,
+  "dashboard_title": "CGO Historical View",
+  "id": 4,
+  "json_metadata": "{\"native_filter_configuration\": [{\"id\": \"NATIVE_FILTER-HV-T\", \"name\": \"T\", \"filterType\": \"filter_time\", \"targets\": [], \"defaultDataMask\": {\"extraFormData\": {\"time_range\": \"2026-11-28T19:44:01.478092Z : 2026-11-28T19:46:10.361174Z\"}, \"filterState\": {\"value\": \"2026-11-28T19:44:01.478092Z : 2026-11-28T19:46:10.361174Z\"}}, \"controlValues\": {}, \"cascadeParentIds\": [], \"scope\": {\"rootPath\": [\"ROOT_ID\"], \"excluded\": []}, \"type\": \"NATIVE_FILTER\", \"description\": \"Historical cutoff T (range end is $lte T)\"}], \"global_chart_configuration\": {\"scope\": {\"rootPath\": [\"ROOT_ID\"], \"excluded\": []}, \"chartsInScope\": [7, 8]}, \"chart_configuration\": {}, \"color_scheme\": \"\", \"refresh_frequency\": 0, \"expanded_slices\": {}, \"label_colors\": {}, \"shared_label_colors\": [], \"timed_refresh_immune_slices\": [], \"cross_filters_enabled\": true, \"default_filters\": \"{}\", \"map_label_colors\": {}, \"color_scheme_domain\": []}",
+  "position_json": "{\"DASHBOARD_VERSION_KEY\": \"v2\", \"ROOT_ID\": {\"children\": [\"GRID_ID\"], \"id\": \"ROOT_ID\", \"type\": \"ROOT\"}, \"GRID_ID\": {\"children\": [\"ROW-hv-graph\", \"ROW-hv\"], \"id\": \"GRID_ID\", \"type\": \"GRID\"}, \"ROW-hv-graph\": {\"children\": [\"CHART-hv-graph\"], \"id\": \"ROW-hv-graph\", \"meta\": {\"background\": \"BACKGROUND_TRANSPARENT\"}, \"type\": \"ROW\"}, \"CHART-hv-graph\": {\"children\": [], \"id\": \"CHART-hv-graph\", \"meta\": {\"chartId\": 8, \"height\": 72, \"hideChartControls\": true, \"sliceName\": \"CGO Historical View graph\", \"uuid\": \"148699d9-b38a-429b-a732-c9e5efca5ff9\", \"width\": 12}, \"type\": \"CHART\"}, \"ROW-hv\": {\"children\": [\"CHART-hv\"], \"id\": \"ROW-hv\", \"meta\": {\"background\": \"BACKGROUND_TRANSPARENT\"}, \"type\": \"ROW\"}, \"CHART-hv\": {\"children\": [], \"id\": \"CHART-hv\", \"meta\": {\"chartId\": 7, \"height\": 50, \"hideChartControls\": true, \"sliceName\": \"CGO Historical View\", \"uuid\": \"ee95f1de-2736-49af-a910-5ad74c6bbe52\", \"width\": 12}, \"type\": \"CHART\"}}",
+  "published": true,
+  "slug": null,
+  "url": "/superset/dashboard/4/",
+  "uuid": "6817639c-10c5-453a-8ab5-bea41d898fa6"
+}

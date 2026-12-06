@@ -1,0 +1,18 @@
+{
+  "changed_on": null,
+  "dashboards": [
+    {
+      "id": 5,
+      "title": "CGO Graph View"
+    }
+  ],
+  "datasource_id": 8,
+  "datasource_name": "cgo_graph_view",
+  "datasource_type": "table",
+  "id": 10,
+  "params": "{\"datasource\": \"8__table\", \"viz_type\": \"graph_chart\", \"source\": \"fromFactId\", \"target\": \"toFactId\", \"metric\": \"count\", \"adhoc_filters\": [], \"row_limit\": 10000, \"color_scheme\": \"supersetColors\", \"show_legend\": true, \"legendType\": \"scroll\", \"legendOrientation\": \"top\", \"layout\": \"circular\", \"edgeSymbol\": \"none,arrow\", \"roam\": true, \"selectedMode\": \"single\", \"baseNodeSize\": 20, \"baseEdgeWidth\": 3, \"edgeLength\": 400, \"gravity\": 0.3, \"repulsion\": 1000, \"friction\": 0.2}",
+  "query_context": "{\"datasource\": {\"id\": 8, \"type\": \"table\"}, \"force\": false, \"queries\": [{\"columns\": [\"fromFactId\", \"toFactId\"], \"metrics\": [\"count\"], \"filters\": [], \"row_limit\": 10000, \"orderby\": [], \"is_timeseries\": false}], \"form_data\": {\"datasource\": \"8__table\", \"viz_type\": \"graph_chart\", \"source\": \"fromFactId\", \"target\": \"toFactId\", \"metric\": \"count\", \"adhoc_filters\": [], \"row_limit\": 10000, \"color_scheme\": \"supersetColors\", \"show_legend\": true, \"legendType\": \"scroll\", \"legendOrientation\": \"top\", \"layout\": \"circular\", \"edgeSymbol\": \"none,arrow\", \"roam\": true, \"selectedMode\": \"single\", \"baseNodeSize\": 20, \"baseEdgeWidth\": 3, \"edgeLength\": 400, \"gravity\": 0.3, \"repulsion\": 1000, \"friction\": 0.2}, \"result_format\": \"json\", \"result_type\": \"full\"}",
+  "slice_name": "CGO Graph View graph",
+  "uuid": "a6ae94cd-2e20-4e1b-b4d7-01ed0f35d1ab",
+  "viz_type": "graph_chart"
+}

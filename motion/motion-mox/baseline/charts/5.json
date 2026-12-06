@@ -1,0 +1,18 @@
+{
+  "changed_on": null,
+  "dashboards": [
+    {
+      "id": 3,
+      "title": "CGO Change Explorer"
+    }
+  ],
+  "datasource_id": 6,
+  "datasource_name": "cgo_change_explorer",
+  "datasource_type": "table",
+  "id": 5,
+  "params": "{\"datasource\": \"6__table\", \"viz_type\": \"table\", \"query_mode\": \"raw\", \"all_columns\": [\"edgeId\", \"fromFactId\", \"toFactId\", \"operation\", \"observedAt\"], \"groupby\": [], \"metrics\": [], \"percent_metrics\": [], \"adhoc_filters\": [], \"order_by_cols\": [], \"row_limit\": 10000, \"server_pagination\": false, \"include_search\": true, \"show_cell_bars\": false, \"align_pn\": false, \"color_pn\": false}",
+  "query_context": "{\"datasource\": {\"id\": 6, \"type\": \"table\"}, \"force\": false, \"queries\": [{\"columns\": [\"edgeId\", \"fromFactId\", \"toFactId\", \"operation\", \"observedAt\"], \"metrics\": [], \"filters\": [], \"row_limit\": 10000, \"orderby\": [], \"is_timeseries\": false}], \"form_data\": {\"datasource\": \"6__table\", \"viz_type\": \"table\", \"query_mode\": \"raw\", \"all_columns\": [\"edgeId\", \"fromFactId\", \"toFactId\", \"operation\", \"observedAt\"], \"groupby\": [], \"metrics\": [], \"percent_metrics\": [], \"adhoc_filters\": [], \"order_by_cols\": [], \"row_limit\": 10000, \"server_pagination\": false, \"include_search\": true, \"show_cell_bars\": false, \"align_pn\": false, \"color_pn\": false}, \"result_format\": \"json\", \"result_type\": \"full\"}",
+  "slice_name": "CGO Change Explorer",
+  "uuid": "bd3bb889-3706-4893-a67a-852f545b9202",
+  "viz_type": "table"
+}

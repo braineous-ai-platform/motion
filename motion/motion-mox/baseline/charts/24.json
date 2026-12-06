@@ -1,0 +1,18 @@
+{
+  "changed_on": null,
+  "dashboards": [
+    {
+      "id": 7,
+      "title": "System Analysis Observability"
+    }
+  ],
+  "datasource_id": 10,
+  "datasource_name": "system_analysis_observability",
+  "datasource_type": "table",
+  "id": 24,
+  "params": "{\"datasource\": \"10__table\", \"viz_type\": \"table\", \"query_mode\": \"raw\", \"all_columns\": [\"_id\", \"analysisId\", \"createdAt\", \"perception\", \"cognitiveQuery\", \"cognitiveResultJson\"], \"groupby\": [], \"metrics\": [], \"percent_metrics\": [], \"adhoc_filters\": [], \"order_by_cols\": [], \"row_limit\": 10000, \"server_pagination\": false, \"page_length\": 10, \"include_search\": true, \"show_cell_bars\": false, \"align_pn\": false, \"color_pn\": false, \"table_timestamp_format\": \"smart_date\", \"column_config\": {\"_id\": {\"columnWidth\": 160, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Observation\"}, \"analysisId\": {\"columnWidth\": 220, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Analysis\"}, \"createdAt\": {\"columnWidth\": 140, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Created\"}, \"perception\": {\"columnWidth\": 360, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Perception\"}, \"cognitiveQuery\": {\"columnWidth\": 280, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Cognitive query\"}, \"cognitiveResultJson\": {\"columnWidth\": 360, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Cognitive result\"}}}",
+  "query_context": "{\"datasource\": {\"id\": 10, \"type\": \"table\"}, \"force\": false, \"queries\": [{\"columns\": [\"_id\", \"analysisId\", \"createdAt\", \"perception\", \"cognitiveQuery\", \"cognitiveResultJson\"], \"metrics\": [], \"filters\": [], \"extras\": {\"having\": \"\", \"where\": \"\"}, \"row_limit\": 10000, \"orderby\": [], \"is_timeseries\": false}], \"form_data\": {\"datasource\": \"10__table\", \"viz_type\": \"table\", \"query_mode\": \"raw\", \"all_columns\": [\"_id\", \"analysisId\", \"createdAt\", \"perception\", \"cognitiveQuery\", \"cognitiveResultJson\"], \"groupby\": [], \"metrics\": [], \"percent_metrics\": [], \"adhoc_filters\": [], \"order_by_cols\": [], \"row_limit\": 10000, \"server_pagination\": false, \"page_length\": 10, \"include_search\": true, \"show_cell_bars\": false, \"align_pn\": false, \"color_pn\": false, \"table_timestamp_format\": \"smart_date\", \"column_config\": {\"_id\": {\"columnWidth\": 160, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Observation\"}, \"analysisId\": {\"columnWidth\": 220, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Analysis\"}, \"createdAt\": {\"columnWidth\": 140, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Created\"}, \"perception\": {\"columnWidth\": 360, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Perception\"}, \"cognitiveQuery\": {\"columnWidth\": 280, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Cognitive query\"}, \"cognitiveResultJson\": {\"columnWidth\": 360, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Cognitive result\"}}}, \"result_format\": \"json\", \"result_type\": \"full\"}",
+  "slice_name": "Complete evidence",
+  "uuid": "3779cc57-68c0-4e54-aed9-29a78ed0ce43",
+  "viz_type": "table"
+}

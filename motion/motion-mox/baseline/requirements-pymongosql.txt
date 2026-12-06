@@ -1,0 +1,2 @@
+# MOX V1 baseline. Braineous PyMongoSQL pin for superset-gate2b.
+pymongosql @ git+https://github.com/braineous-ai-platform/PyMongoSQL.git@0.7.4-braineous.1

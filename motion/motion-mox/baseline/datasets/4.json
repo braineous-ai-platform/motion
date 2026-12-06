@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-11-25T00:55:34.295179",
+  "database": 2,
+  "database_name": "cgo-tm-execution-results",
+  "id": 4,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "SELECT * FROM tm_observability.aggregate('[{\"$match\":{\"ok\":{\"$type\":\"bool\"}}},{\"$group\":{\"_id\":\"$ok\",\"count\":{\"$sum\":1}}},{\"$project\":{\"_id\":0,\"ok\":\"$_id\",\"count\":1}}]','{}')",
+  "table_name": "tm_observability_ok_counts",
+  "uuid": "9ddf1bd7-09b4-4503-af25-10d8e2e9fd89"
+}

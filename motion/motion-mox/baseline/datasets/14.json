@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-11-29T22:09:03.267298",
+  "database": 4,
+  "database_name": "motion-analysis-observability",
+  "id": 14,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "SELECT * FROM analysis_observability.aggregate('[{\"$project\":{\"_id\":1,\"analysisId\":1,\"parsed\":{\"$function\":{\"body\":\"function(s){if(s==null)return null;if(typeof s===\\\"object\\\")return s;try{return JSON.parse(s);}catch(e){return null;}}\",\"args\":[\"$cognitiveResultJson\"],\"lang\":\"js\"}}}},{\"$project\":{\"_id\":1,\"analysisId\":1,\"pairs\":{\"$cond\":[{\"$gt\":[{\"$size\":{\"$ifNull\":[\"$parsed.commitOrder\",[]]}},1]},{\"$zip\":{\"inputs\":[{\"$slice\":[\"$parsed.commitOrder\",{\"$subtract\":[{\"$size\":\"$parsed.commitOrder\"},1]}]},{\"$slice\":[\"$parsed.commitOrder\",1,{\"$size\":\"$parsed.commitOrder\"}]}]}},[]]}}},{\"$unwind\":{\"path\":\"$pairs\",\"preserveNullAndEmptyArrays\":true}},{\"$project\":{\"_id\":1,\"analysisId\":1,\"fromStep\":{\"$arrayElemAt\":[\"$pairs\",0]},\"toStep\":{\"$arrayElemAt\":[\"$pairs\",1]}}},{\"$match\":{\"fromStep\":{\"$ne\":null},\"toStep\":{\"$ne\":null}}}]','{}')",
+  "table_name": "system_analysis_cognitive_step_edges",
+  "uuid": "8ce7e718-9b2f-4375-8a82-ed20df14c542"
+}

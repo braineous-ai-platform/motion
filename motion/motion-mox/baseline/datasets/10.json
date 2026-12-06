@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-11-29T20:36:29.197549",
+  "database": 4,
+  "database_name": "motion-analysis-observability",
+  "id": 10,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "SELECT * FROM analysis_observability.aggregate('[{\"$project\":{\"_id\":1,\"perception\":1,\"analysisId\":1,\"createdAt\":1,\"cognitiveQuery\":1,\"cognitiveResultJson\":1}},{\"$sort\":{\"_id\":1}}]','{}')",
+  "table_name": "system_analysis_observability",
+  "uuid": "23f9a01f-611c-4a10-b963-9457dbc73161"
+}

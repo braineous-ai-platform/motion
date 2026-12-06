@@ -1,0 +1,16 @@
+{
+  "allow_run_async": false,
+  "backend": "mongodb",
+  "database_name": "cgo-tm-execution-results",
+  "engine_information": {
+    "disable_ssh_tunneling": false,
+    "supports_dynamic_catalog": false,
+    "supports_file_upload": true,
+    "supports_oauth2": false
+  },
+  "expose_in_sqllab": true,
+  "id": 2,
+  "sqlalchemy_uri": "mongodb://host.docker.internal:27017/cgo?mode=superset",
+  "sqlalchemy_uri_source": "mox-java-constant",
+  "uuid": "f4530005-d490-4898-a26d-55c99b6188c4"
+}

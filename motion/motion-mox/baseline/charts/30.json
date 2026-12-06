@@ -1,0 +1,18 @@
+{
+  "changed_on": null,
+  "dashboards": [
+    {
+      "id": 8,
+      "title": "MOX"
+    }
+  ],
+  "datasource_id": 13,
+  "datasource_name": "system_analysis_perception_edges",
+  "datasource_type": "table",
+  "id": 30,
+  "params": "{\"datasource\": \"13__table\", \"viz_type\": \"graph_chart\", \"source\": \"fromFactId\", \"target\": \"toFactId\", \"metric\": \"count\", \"adhoc_filters\": [], \"row_limit\": 10000, \"color_scheme\": \"supersetColors\", \"show_legend\": false, \"legendType\": \"scroll\", \"legendOrientation\": \"top\", \"layout\": \"force\", \"edgeSymbol\": \"none,arrow\", \"roam\": true, \"selectedMode\": \"single\", \"baseNodeSize\": 24, \"baseEdgeWidth\": 3, \"edgeLength\": 280, \"gravity\": 0.15, \"repulsion\": 2000, \"friction\": 0.2, \"draggable\": true, \"showSymbolThreshold\": 2147483647}",
+  "query_context": "{\"datasource\": {\"id\": 13, \"type\": \"table\"}, \"force\": false, \"queries\": [{\"columns\": [\"fromFactId\", \"toFactId\"], \"metrics\": [\"count\"], \"filters\": [], \"row_limit\": 10000, \"orderby\": [], \"is_timeseries\": false}], \"form_data\": {\"datasource\": \"13__table\", \"viz_type\": \"graph_chart\", \"source\": \"fromFactId\", \"target\": \"toFactId\", \"metric\": \"count\", \"adhoc_filters\": [], \"row_limit\": 10000, \"color_scheme\": \"supersetColors\", \"show_legend\": false, \"legendType\": \"scroll\", \"legendOrientation\": \"top\", \"layout\": \"force\", \"edgeSymbol\": \"none,arrow\", \"roam\": true, \"selectedMode\": \"single\", \"baseNodeSize\": 24, \"baseEdgeWidth\": 3, \"edgeLength\": 280, \"gravity\": 0.15, \"repulsion\": 2000, \"friction\": 0.2, \"draggable\": true, \"showSymbolThreshold\": 2147483647}, \"result_format\": \"json\", \"result_type\": \"full\"}",
+  "slice_name": "Perception",
+  "uuid": "5aaace0e-cb5a-46bc-8016-8675d8360b65",
+  "viz_type": "graph_chart"
+}

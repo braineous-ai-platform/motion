@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-11-29T14:56:12.576472",
+  "database": 2,
+  "database_name": "cgo-tm-execution-results",
+  "id": 9,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "SELECT * FROM tm.aggregate('[{\"$project\":{\"_id\":1,\"description\":1,\"stepResults\":1,\"commitOrder\":1,\"policyRef\":1,\"gateResult\":1}},{\"$sort\":{\"_id\":1}}]','{}')",
+  "table_name": "tm_complete_execution_evidence",
+  "uuid": "7763e90a-0e5b-4127-80d1-d27500faed57"
+}

@@ -1,0 +1,104 @@
+{
+  "baseline": "MOX V1",
+  "superset": {
+    "url": "http://localhost:8099",
+    "container": "superset-gate2b",
+    "image": "superset-gate2b-tpl:local",
+    "home": "/app/superset_home",
+    "landing_url": "http://localhost:8099/superset/dashboard/mox/?standalone=1",
+    "refresh_frequency": 60
+  },
+  "pymongosql": {
+    "version": "0.7.4-braineous.1",
+    "tag": "0.7.4-braineous.1",
+    "commit": "0e4533cf592d7276319f0e0f43ff0b1efe839da4",
+    "repository": "https://github.com/braineous-ai-platform/PyMongoSQL",
+    "requirement": "pymongosql @ git+https://github.com/braineous-ai-platform/PyMongoSQL.git@0.7.4-braineous.1",
+    "persist": "tagged-source-overlay",
+    "dockerfile": "motion-mox/baseline/Dockerfile.gate2b",
+    "vendor": "motion-mox/baseline/vendor/pymongosql",
+    "script": "motion-mox/baseline/persist-pymongosql.sh",
+    "image": "superset-gate2b-tpl:local",
+    "verify_image": "superset-gate2b-tpl:mox-v1-verify"
+  },
+  "databases": [
+    {
+      "id": 2,
+      "name": "cgo-tm-execution-results",
+      "sqlalchemy_uri": "mongodb://host.docker.internal:27017/cgo?mode=superset"
+    },
+    {
+      "id": 3,
+      "name": "cgo-graph-now",
+      "sqlalchemy_uri": "mongodb://host.docker.internal:27018/cgo?mode=superset"
+    },
+    {
+      "id": 4,
+      "name": "motion-analysis-observability",
+      "sqlalchemy_uri": "mongodb://host.docker.internal:27018/motion?mode=superset"
+    }
+  ],
+  "dashboards": {
+    "F1": {
+      "id": 2,
+      "title": "UC1 TM SUCCESS vs FAILURE"
+    },
+    "F2": {
+      "id": 3,
+      "title": "CGO Change Explorer"
+    },
+    "F3": {
+      "id": 4,
+      "title": "CGO Historical View"
+    },
+    "F4": {
+      "id": 5,
+      "title": "CGO Graph View"
+    },
+    "F5": {
+      "id": 6,
+      "title": "TM Complete Execution Evidence"
+    },
+    "F6": {
+      "id": 7,
+      "title": "System Analysis Observability"
+    },
+    "landing": {
+      "id": 8,
+      "slug": "mox",
+      "title": "MOX"
+    }
+  },
+  "landing_charts": [
+    {
+      "id": 25,
+      "name": "Transaction Outcomes",
+      "section": "Transaction Manager"
+    },
+    {
+      "id": 26,
+      "name": "Complete Execution Evidence",
+      "section": "Transaction Manager"
+    },
+    {
+      "id": 27,
+      "name": "Change",
+      "section": "Cognitive Graph"
+    },
+    {
+      "id": 28,
+      "name": "Historical",
+      "section": "Cognitive Graph"
+    },
+    {
+      "id": 29,
+      "name": "Now",
+      "section": "Cognitive Graph"
+    },
+    {
+      "id": 30,
+      "name": "Perception",
+      "section": "System Analysis"
+    }
+  ]
+}

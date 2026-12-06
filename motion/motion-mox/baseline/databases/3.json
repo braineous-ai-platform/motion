@@ -1,0 +1,16 @@
+{
+  "allow_run_async": false,
+  "backend": "mongodb",
+  "database_name": "cgo-graph-now",
+  "engine_information": {
+    "disable_ssh_tunneling": false,
+    "supports_dynamic_catalog": false,
+    "supports_file_upload": true,
+    "supports_oauth2": false
+  },
+  "expose_in_sqllab": true,
+  "id": 3,
+  "sqlalchemy_uri": "mongodb://host.docker.internal:27018/cgo?mode=superset",
+  "sqlalchemy_uri_source": "mox-java-constant",
+  "uuid": "8f7d61e5-8750-4ba1-8b66-91673cb454a1"
+}

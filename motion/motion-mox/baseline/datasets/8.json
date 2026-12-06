@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-11-29T01:58:52.695751",
+  "database": 3,
+  "database_name": "cgo-graph-now",
+  "id": 8,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "SELECT * FROM cgo_edges.aggregate('[{\"$project\":{\"_id\":0,\"attributes\":1,\"edgeId\":1,\"fromFactId\":1,\"id\":1,\"mode\":1,\"score\":1,\"toFactId\":1}},{\"$sort\":{\"edgeId\":1}}]','{}')",
+  "table_name": "cgo_graph_view",
+  "uuid": "c1afb6a0-c8ec-4bde-b106-22d071f9dd16"
+}

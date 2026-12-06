@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-11-29T22:09:02.845103",
+  "database": 4,
+  "database_name": "motion-analysis-observability",
+  "id": 13,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "SELECT * FROM analysis_observability.aggregate('[{\"$project\":{\"_id\":1,\"analysisId\":1,\"edges\":{\"$objectToArray\":\"$perception.observation.reasoningView.edges\"}}},{\"$unwind\":{\"path\":\"$edges\",\"preserveNullAndEmptyArrays\":true}},{\"$project\":{\"_id\":1,\"analysisId\":1,\"fromFactId\":\"$edges.v.fromFactId\",\"toFactId\":\"$edges.v.toFactId\",\"id\":\"$edges.v.id\",\"score\":\"$edges.v.score\",\"mode\":\"$edges.v.mode\"}}]','{}')",
+  "table_name": "system_analysis_perception_edges",
+  "uuid": "4e872db4-121a-4743-b79e-129067ef9423"
+}

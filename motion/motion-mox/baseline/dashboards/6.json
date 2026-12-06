@@ -1,0 +1,15 @@
+{
+  "certification_details": null,
+  "certified_by": null,
+  "changed_on": "2026-11-29T21:29:14.835798",
+  "changed_on_utc": null,
+  "css": "\n.dashboard-header .header-controls { display: none !important; }\n#slice_13-controls { display: none !important; }\n.header-title a { pointer-events: none; cursor: default; }\n",
+  "dashboard_title": "TM Complete Execution Evidence",
+  "id": 6,
+  "json_metadata": "{\"default_filters\": \"{}\", \"timed_refresh_immune_slices\": [], \"expanded_slices\": {}, \"refresh_frequency\": 0, \"color_scheme\": \"supersetColors\", \"label_colors\": {}, \"shared_label_colors\": [], \"cross_filters_enabled\": false, \"map_label_colors\": {}, \"color_scheme_domain\": [\"#1FA8C9\", \"#454E7C\", \"#5AC189\", \"#FF7F44\", \"#666666\", \"#E04355\", \"#FCC700\", \"#A868B7\", \"#3CCCCB\", \"#A38F79\", \"#8FD3E4\", \"#A1A6BD\", \"#ACE1C4\", \"#FEC0A1\", \"#B2B2B2\", \"#EFA1AA\", \"#FDE380\", \"#D3B3DA\", \"#9EE5E5\", \"#D1C6BC\"]}",
+  "position_json": "{\"DASHBOARD_VERSION_KEY\": \"v2\", \"ROOT_ID\": {\"children\": [\"GRID_ID\"], \"id\": \"ROOT_ID\", \"type\": \"ROOT\"}, \"GRID_ID\": {\"children\": [\"ROW-bar\", \"ROW-success\", \"ROW-failure\"], \"id\": \"GRID_ID\", \"type\": \"GRID\"}, \"ROW-bar\": {\"children\": [\"CHART-bar\"], \"id\": \"ROW-bar\", \"meta\": {\"background\": \"BACKGROUND_TRANSPARENT\"}, \"type\": \"ROW\"}, \"CHART-bar\": {\"children\": [], \"id\": \"CHART-bar\", \"meta\": {\"chartId\": 13, \"height\": 28, \"hideChartControls\": true, \"sliceName\": \"SUCCESS / FAILURE\", \"uuid\": \"bee0ec60-1202-437d-b201-8665ee627a3e\", \"width\": 12}, \"type\": \"CHART\"}, \"ROW-success\": {\"children\": [\"CHART-success\"], \"id\": \"ROW-success\", \"meta\": {\"background\": \"BACKGROUND_TRANSPARENT\"}, \"type\": \"ROW\"}, \"CHART-success\": {\"children\": [], \"id\": \"CHART-success\", \"meta\": {\"chartId\": 11, \"height\": 56, \"hideChartControls\": false, \"sliceName\": \"SUCCESS \\u2014 Execution Evidence\", \"uuid\": \"10998ded-fb37-4059-b2f0-a8b840d24f0b\", \"width\": 12}, \"type\": \"CHART\"}, \"ROW-failure\": {\"children\": [\"CHART-failure\"], \"id\": \"ROW-failure\", \"meta\": {\"background\": \"BACKGROUND_TRANSPARENT\"}, \"type\": \"ROW\"}, \"CHART-failure\": {\"children\": [], \"id\": \"CHART-failure\", \"meta\": {\"chartId\": 12, \"height\": 56, \"hideChartControls\": false, \"sliceName\": \"FAILURE \\u2014 Execution Evidence\", \"uuid\": \"b71941ad-7dbc-4765-987c-0cf7e8ea5b6c\", \"width\": 12}, \"type\": \"CHART\"}}",
+  "published": true,
+  "slug": null,
+  "url": "/superset/dashboard/6/",
+  "uuid": "9b0b1ddb-9465-4ad7-ab69-8fe263e2372b"
+}

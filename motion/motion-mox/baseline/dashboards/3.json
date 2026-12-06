@@ -1,0 +1,15 @@
+{
+  "certification_details": null,
+  "certified_by": null,
+  "changed_on": "2026-11-28T21:12:28.527337",
+  "changed_on_utc": null,
+  "css": "\n.header-controls { display: none !important; }\n#slice_5-controls { display: none !important; }\n#slice_6-controls { display: none !important; }\n.header-title a { pointer-events: none; cursor: default; }\n",
+  "dashboard_title": "CGO Change Explorer",
+  "id": 3,
+  "json_metadata": "{\"default_filters\": \"{}\", \"timed_refresh_immune_slices\": [], \"expanded_slices\": {}, \"refresh_frequency\": 0, \"color_scheme\": \"\", \"label_colors\": {}, \"shared_label_colors\": [], \"map_label_colors\": {}, \"color_scheme_domain\": [], \"cross_filters_enabled\": true}",
+  "position_json": "{\"CHART-ce\":{\"children\":[],\"id\":\"CHART-ce\",\"meta\":{\"chartId\":5,\"height\":50,\"hideChartControls\":true,\"sliceName\":\"CGO Change Explorer\",\"uuid\":\"bd3bb889-3706-4893-a67a-852f545b9202\",\"width\":12},\"type\":\"CHART\"},\"CHART-ce-graph\":{\"children\":[],\"id\":\"CHART-ce-graph\",\"meta\":{\"chartId\":6,\"height\":72,\"hideChartControls\":true,\"sliceName\":\"CGO Change Explorer graph\",\"uuid\":\"850fc556-4b51-4dec-bf00-4307a96d42cc\",\"width\":12},\"type\":\"CHART\"},\"DASHBOARD_VERSION_KEY\":\"v2\",\"GRID_ID\":{\"children\":[\"ROW-ce-graph\",\"ROW-ce\"],\"id\":\"GRID_ID\",\"type\":\"GRID\"},\"ROOT_ID\":{\"children\":[\"GRID_ID\"],\"id\":\"ROOT_ID\",\"type\":\"ROOT\"},\"ROW-ce\":{\"children\":[\"CHART-ce\"],\"id\":\"ROW-ce\",\"meta\":{\"background\":\"BACKGROUND_TRANSPARENT\"},\"type\":\"ROW\"},\"ROW-ce-graph\":{\"children\":[\"CHART-ce-graph\"],\"id\":\"ROW-ce-graph\",\"meta\":{\"background\":\"BACKGROUND_TRANSPARENT\"},\"type\":\"ROW\"}}",
+  "published": true,
+  "slug": null,
+  "url": "/superset/dashboard/3/",
+  "uuid": "ac59ab9d-017c-4093-80a6-88abd2dec316"
+}

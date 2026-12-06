@@ -1,0 +1,16 @@
+{
+  "allow_run_async": false,
+  "backend": "mongodb",
+  "database_name": "motion-analysis-observability",
+  "engine_information": {
+    "disable_ssh_tunneling": false,
+    "supports_dynamic_catalog": false,
+    "supports_file_upload": true,
+    "supports_oauth2": false
+  },
+  "expose_in_sqllab": true,
+  "id": 4,
+  "sqlalchemy_uri": "mongodb://host.docker.internal:27018/motion?mode=superset",
+  "sqlalchemy_uri_source": "mox-java-constant",
+  "uuid": "a1543db2-dda8-48c9-be60-0f936014e86e"
+}
