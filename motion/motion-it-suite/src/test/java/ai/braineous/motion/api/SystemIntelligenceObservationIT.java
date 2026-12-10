@@ -33,7 +33,7 @@ import java.util.Map;
 import java.util.Set;
 
 @QuarkusTest
-public class DeveloperApiObservationIT {
+public class SystemIntelligenceObservationIT {
 
     private static final String DB_NAME = "motion";
     private static final String COLLECTION_NAME = "analysis_store";
@@ -155,7 +155,7 @@ public class DeveloperApiObservationIT {
         Console.log("systemIntelligence.relatedFactIds", join(relatedFactIds));
         Console.log("systemIntelligence.definition", definition);
 
-        IntelligenceResult intelligenceResult = new DeveloperApi(this.connectionString)
+        IntelligenceResult intelligenceResult = new SystemIntelligence(this.connectionString)
                 .systemIntelligence(factId, relatedFactIds, definition);
         List<Intelligence> intelligence = intelligenceResult.getIntelligence();
         int count = 0;
@@ -197,7 +197,7 @@ public class DeveloperApiObservationIT {
         Console.log("systemIntelligence.relatedFactIds", join(relatedFactIds));
         Console.log("systemIntelligence.definition", definition);
 
-        IntelligenceResult intelligenceResult = new DeveloperApi(this.connectionString)
+        IntelligenceResult intelligenceResult = new SystemIntelligence(this.connectionString)
                 .systemIntelligence(factId, relatedFactIds, definition, outcome);
         List<Intelligence> intelligence = intelligenceResult.getIntelligence();
         int count = 0;
@@ -272,7 +272,7 @@ public class DeveloperApiObservationIT {
         Console.log("systemIntelligence.from", text(from));
         Console.log("systemIntelligence.to", text(to));
 
-        IntelligenceResult intelligenceResult = new DeveloperApi(this.connectionString)
+        IntelligenceResult intelligenceResult = new SystemIntelligence(this.connectionString)
                 .systemIntelligence(factId, relatedFactIds, definition, Outcome.ALL, from, to);
         List<Intelligence> intelligence = intelligenceResult.getIntelligence();
         int count = 0;
@@ -310,7 +310,7 @@ public class DeveloperApiObservationIT {
         Console.log("systemIntelligence.from", "null");
         Console.log("systemIntelligence.to", "null");
 
-        IntelligenceResult intelligenceResult = new DeveloperApi(this.connectionString)
+        IntelligenceResult intelligenceResult = new SystemIntelligence(this.connectionString)
                 .systemIntelligence(
                         factId,
                         relatedFactIds,

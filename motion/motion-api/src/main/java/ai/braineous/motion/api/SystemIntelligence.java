@@ -23,14 +23,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-public class DeveloperApi {
+public class SystemIntelligence {
 
     private static final String DATABASE_NAME = "motion";
     private static final String COLLECTION_NAME = "analysis_observability";
 
     private final String connectionString;
 
-    public DeveloperApi(String connectionString) {
+    public SystemIntelligence(String connectionString) {
         if (connectionString == null || connectionString.trim().isEmpty()) {
             throw new IllegalArgumentException("connectionString is required");
         }

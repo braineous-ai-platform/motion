@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class DeveloperApiTest {
+public class SystemIntelligenceTest {
 
     private static final String CONNECTION = "mongodb://127.0.0.1:1";
     private static final String FACT_ID = "PaymentRequest:PAY-1001";
@@ -23,7 +23,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_1() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertTrue(api.matches(
                 intelligence("SUCCESS", COGNITIVE_QUERY),
@@ -34,7 +34,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_2() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertFalse(api.matches(
                 intelligence("SUCCESS", COGNITIVE_QUERY),
@@ -45,7 +45,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_3() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Intelligence intelligence = intelligence("SUCCESS", COGNITIVE_QUERY);
         intelligence.getPerception().getObservable().setObservableFactAnchor(null);
 
@@ -58,7 +58,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_4() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertTrue(api.matches(
                 intelligence("SUCCESS", COGNITIVE_QUERY),
@@ -69,7 +69,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_5() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertFalse(api.matches(
                 intelligence("SUCCESS", COGNITIVE_QUERY),
@@ -80,7 +80,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_6() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Intelligence intelligence = intelligence("SUCCESS", COGNITIVE_QUERY);
 
         Assertions.assertTrue(api.matches(intelligence, FACT_ID, null, "result is fail"));
@@ -93,7 +93,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_7() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertFalse(api.matches(
                 intelligence("SUCCESS", COGNITIVE_QUERY),
@@ -104,7 +104,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_8() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertFalse(api.matches(
                 intelligence("SUCCESS", null),
@@ -115,7 +115,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_9() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertFalse(api.matches(
                 intelligence("FAILURE", COGNITIVE_QUERY),
@@ -131,7 +131,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_10() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Intelligence older = intelligence("SUCCESS", COGNITIVE_QUERY);
         older.setAnalysisId("older");
         older.setCreatedAt("2026-01-01T00:00:00Z");
@@ -154,7 +154,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_11() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertTrue(api.matches(
                 intelligence("SUCCESS", COGNITIVE_QUERY),
@@ -178,7 +178,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_12() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertTrue(api.matches(
                 intelligence("SUCCESS", COGNITIVE_QUERY),
@@ -202,7 +202,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_13() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertTrue(api.matches(
                 intelligence("FAILURE", COGNITIVE_QUERY),
@@ -226,7 +226,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_14() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         IntelligenceResult result = api.systemIntelligence(
                 FACT_ID,
@@ -240,7 +240,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_15() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
 
         Assertions.assertTrue(api.matches(
                 intelligence("SUCCESS", COGNITIVE_QUERY),
@@ -261,7 +261,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_16() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Intelligence failure = intelligence("FAILURE", COGNITIVE_QUERY);
 
         Assertions.assertFalse(api.matches(
@@ -317,7 +317,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_17() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Intelligence dated = intelligenceAt("SUCCESS", "2026-01-01T00:00:00Z");
         Intelligence undated = intelligence("SUCCESS", COGNITIVE_QUERY);
 
@@ -341,7 +341,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_18() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Instant from = Instant.parse("2026-03-01T00:00:00Z");
 
         Assertions.assertTrue(api.matches(
@@ -372,7 +372,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_19() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Instant to = Instant.parse("2026-09-01T00:00:00Z");
 
         Assertions.assertTrue(api.matches(
@@ -403,7 +403,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_20() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Instant from = Instant.parse("2026-03-01T00:00:00Z");
         Instant to = Instant.parse("2026-09-01T00:00:00Z");
 
@@ -451,7 +451,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_21() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Instant from = Instant.parse("2026-09-01T00:00:00Z");
         Instant to = Instant.parse("2026-03-01T00:00:00Z");
 
@@ -483,7 +483,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_22() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Intelligence success = intelligenceAt("SUCCESS", "2026-01-01T00:00:00Z");
         Intelligence failure = intelligenceAt("FAILURE", "2026-06-01T00:00:00Z");
 
@@ -519,7 +519,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_23() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         Instant from = Instant.parse("2026-01-01T00:00:00Z");
         Instant to = Instant.parse("2026-12-01T00:00:00Z");
         Intelligence inside = intelligenceAt("SUCCESS", "2026-06-01T00:00:00Z");
@@ -594,7 +594,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_24() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         List<Intelligence> records = chronological();
 
         Collections.sort(records, api.ordered(Order.NEWEST_FIRST));
@@ -604,7 +604,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_25() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         List<Intelligence> records = chronological();
 
         Collections.sort(records, api.ordered(Order.OLDEST_FIRST));
@@ -614,7 +614,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_26() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         List<Intelligence> newest = equalInstants();
         List<Intelligence> oldest = equalInstants();
 
@@ -627,7 +627,7 @@ public class DeveloperApiTest {
 
     @Test
     public void test_27() {
-        DeveloperApi api = new DeveloperApi(CONNECTION);
+        SystemIntelligence api = new SystemIntelligence(CONNECTION);
         List<Intelligence> records = chronological();
 
         Collections.sort(records, api.newestToOldest());
