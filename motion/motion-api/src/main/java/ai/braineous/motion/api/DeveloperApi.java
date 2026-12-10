@@ -11,6 +11,8 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoCursor;
 import org.bson.Document;
 
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -39,8 +41,40 @@ public class DeveloperApi {
             String factId,
             List<String> relatedFactIds,
             String definition) {
+        return systemIntelligence(factId, relatedFactIds, definition, Outcome.SUCCESS);
+    }
+
+    public IntelligenceResult systemIntelligence(
+            String factId,
+            List<String> relatedFactIds,
+            String definition,
+            Outcome outcome) {
+        return systemIntelligence(factId, relatedFactIds, definition, outcome, null, null);
+    }
+
+    public IntelligenceResult systemIntelligence(
+            String factId,
+            List<String> relatedFactIds,
+            String definition,
+            Outcome outcome,
+            Instant from,
+            Instant to) {
+        return systemIntelligence(factId, relatedFactIds, definition, outcome, from, to, Order.NEWEST_FIRST);
+    }
+
+    public IntelligenceResult systemIntelligence(
+            String factId,
+            List<String> relatedFactIds,
+            String definition,
+            Outcome outcome,
+            Instant from,
+            Instant to,
+            Order order) {
         IntelligenceResult intelligenceResult = new IntelligenceResult();
-        if (factId == null || factId.trim().isEmpty() || definition == null || definition.trim().isEmpty()) {
+        if (factId == null || factId.trim().isEmpty()
+                || definition == null || definition.trim().isEmpty()
+                || outcome == null
+                || order == null) {
             intelligenceResult.setIntelligence(new ArrayList<Intelligence>());
             return intelligenceResult;
         }
@@ -55,7 +89,7 @@ public class DeveloperApi {
             try {
                 while (cursor.hasNext()) {
                     Intelligence intelligence = synthesize(cursor.next());
-                    if (matches(intelligence, factId, relatedFactIds, definition)) {
+                    if (matches(intelligence, factId, relatedFactIds, definition, outcome, from, to)) {
                         matched.add(intelligence);
                     }
                 }
@@ -66,7 +100,7 @@ public class DeveloperApi {
             client.close();
         }
 
-        Collections.sort(matched, newestToOldest());
+        Collections.sort(matched, ordered(order));
         intelligenceResult.setIntelligence(matched);
         return intelligenceResult;
     }
@@ -290,8 +324,30 @@ public class DeveloperApi {
             String factId,
             List<String> relatedFactIds,
             String definition) {
-        if (intelligence.getCognitiveResult() == null
-                || !"SUCCESS".equals(intelligence.getCognitiveResult().getOutcome())) {
+        return matches(intelligence, factId, relatedFactIds, definition, Outcome.SUCCESS);
+    }
+
+    boolean matches(
+            Intelligence intelligence,
+            String factId,
+            List<String> relatedFactIds,
+            String definition,
+            Outcome outcome) {
+        return matches(intelligence, factId, relatedFactIds, definition, outcome, null, null);
+    }
+
+    boolean matches(
+            Intelligence intelligence,
+            String factId,
+            List<String> relatedFactIds,
+            String definition,
+            Outcome outcome,
+            Instant from,
+            Instant to) {
+        if (!matchesOutcome(intelligence, outcome)) {
+            return false;
+        }
+        if (!matchesCreatedAt(intelligence.getCreatedAt(), from, to)) {
             return false;
         }
         String anchorId = anchorId(intelligence);
@@ -306,6 +362,51 @@ public class DeveloperApi {
             return false;
         }
         return cognitiveQuery.toLowerCase(Locale.ROOT).contains(definition.toLowerCase(Locale.ROOT));
+    }
+
+    private boolean matchesOutcome(Intelligence intelligence, Outcome outcome) {
+        if (outcome == Outcome.ALL) {
+            return true;
+        }
+        if (intelligence.getCognitiveResult() == null || intelligence.getCognitiveResult().getOutcome() == null) {
+            return false;
+        }
+        String stored = intelligence.getCognitiveResult().getOutcome();
+        if (outcome == Outcome.SUCCESS) {
+            return "SUCCESS".equals(stored);
+        }
+        if (outcome == Outcome.FAIL) {
+            return "FAILURE".equals(stored);
+        }
+        return false;
+    }
+
+    private boolean matchesCreatedAt(String createdAt, Instant from, Instant to) {
+        if (from == null && to == null) {
+            return true;
+        }
+        Instant created = createdAt(createdAt);
+        if (created == null) {
+            return false;
+        }
+        if (from != null && created.isBefore(from)) {
+            return false;
+        }
+        if (to != null && created.isAfter(to)) {
+            return false;
+        }
+        return true;
+    }
+
+    private Instant createdAt(String createdAt) {
+        if (createdAt == null || createdAt.trim().isEmpty()) {
+            return null;
+        }
+        try {
+            return Instant.parse(createdAt);
+        } catch (DateTimeParseException exception) {
+            return null;
+        }
     }
 
     private String anchorId(Intelligence intelligence) {
@@ -357,21 +458,29 @@ public class DeveloperApi {
     }
 
     Comparator<Intelligence> newestToOldest() {
+        return ordered(Order.NEWEST_FIRST);
+    }
+
+    Comparator<Intelligence> ordered(Order order) {
         return new Comparator<Intelligence>() {
             @Override
             public int compare(Intelligence left, Intelligence right) {
-                String leftCreatedAt = left.getCreatedAt();
-                String rightCreatedAt = right.getCreatedAt();
-                if (leftCreatedAt == null && rightCreatedAt == null) {
+                Instant leftInstant = createdAt(left.getCreatedAt());
+                Instant rightInstant = createdAt(right.getCreatedAt());
+                if (leftInstant == null && rightInstant == null) {
                     return 0;
                 }
-                if (leftCreatedAt == null) {
+                if (leftInstant == null) {
                     return 1;
                 }
-                if (rightCreatedAt == null) {
+                if (rightInstant == null) {
                     return -1;
                 }
-                return rightCreatedAt.compareTo(leftCreatedAt);
+                int compared = leftInstant.compareTo(rightInstant);
+                if (order == Order.OLDEST_FIRST) {
+                    return compared;
+                }
+                return -compared;
             }
         };
     }

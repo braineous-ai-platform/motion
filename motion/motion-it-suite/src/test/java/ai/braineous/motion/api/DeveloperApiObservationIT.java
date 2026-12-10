@@ -22,6 +22,8 @@ import org.bson.Document;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -167,6 +169,171 @@ public class DeveloperApiObservationIT {
                     "systemIntelligence.empty",
                     emptyReason(factId, relatedFactIds, definition));
         }
+    }
+
+    @Test
+    public void test_2() {
+        String factId = "PaymentRequest:PAY-1001";
+        List<String> relatedFactIds = new ArrayList<String>();
+        relatedFactIds.add("CustomerAccount:CUST-2001");
+        relatedFactIds.add("PaymentMethod:PM-3001");
+        relatedFactIds.add("RiskProfile:RISK-4001");
+        relatedFactIds.add("MerchantPolicy:POL-5001");
+        String definition =
+                "When the expression is true, the result is success. Otherwise, the result is fail.";
+
+        observeOutcome(factId, relatedFactIds, definition, Outcome.ALL);
+        observeOutcome(factId, relatedFactIds, definition, Outcome.SUCCESS);
+        observeOutcome(factId, relatedFactIds, definition, Outcome.FAIL);
+    }
+
+    private void observeOutcome(
+            String factId,
+            List<String> relatedFactIds,
+            String definition,
+            Outcome outcome) {
+        Console.log("systemIntelligence.outcome", outcome.name());
+        Console.log("systemIntelligence.factId", factId);
+        Console.log("systemIntelligence.relatedFactIds", join(relatedFactIds));
+        Console.log("systemIntelligence.definition", definition);
+
+        IntelligenceResult intelligenceResult = new DeveloperApi(this.connectionString)
+                .systemIntelligence(factId, relatedFactIds, definition, outcome);
+        List<Intelligence> intelligence = intelligenceResult.getIntelligence();
+        int count = 0;
+        if (intelligence != null) {
+            count = intelligence.size();
+        }
+        Console.log("systemIntelligence.count", String.valueOf(count));
+        Console.log("systemIntelligence.intelligenceResult", intelligenceResult.toJson());
+    }
+
+    @Test
+    public void test_3() {
+        String factId = "PaymentRequest:PAY-1001";
+        List<String> relatedFactIds = new ArrayList<String>();
+        relatedFactIds.add("CustomerAccount:CUST-2001");
+        relatedFactIds.add("PaymentMethod:PM-3001");
+        relatedFactIds.add("RiskProfile:RISK-4001");
+        relatedFactIds.add("MerchantPolicy:POL-5001");
+        String definition =
+                "When the expression is true, the result is success. Otherwise, the result is fail.";
+
+        Instant lower = null;
+        Instant upper = null;
+        MongoCollection<Document> observability = this.mongoClient
+                .getDatabase(DB_NAME)
+                .getCollection(OBSERVABILITY_COLLECTION_NAME);
+        MongoCursor<Document> cursor = observability.find().iterator();
+        try {
+            while (cursor.hasNext()) {
+                Object value = cursor.next().get("createdAt");
+                if (!(value instanceof String)) {
+                    continue;
+                }
+                String createdAt = (String) value;
+                Instant parsed;
+                try {
+                    parsed = Instant.parse(createdAt);
+                } catch (DateTimeParseException exception) {
+                    Console.log("systemIntelligence.createdAt.unparsed", createdAt);
+                    continue;
+                }
+                if (lower == null || parsed.isBefore(lower)) {
+                    lower = parsed;
+                }
+                if (upper == null || parsed.isAfter(upper)) {
+                    upper = parsed;
+                }
+            }
+        } finally {
+            cursor.close();
+        }
+
+        Console.log("systemIntelligence.persistedFrom", text(lower));
+        Console.log("systemIntelligence.persistedTo", text(upper));
+
+        observeWindow(factId, relatedFactIds, definition, null, null);
+        observeWindow(factId, relatedFactIds, definition, lower, null);
+        observeWindow(factId, relatedFactIds, definition, null, upper);
+        observeWindow(factId, relatedFactIds, definition, lower, upper);
+    }
+
+    private void observeWindow(
+            String factId,
+            List<String> relatedFactIds,
+            String definition,
+            Instant from,
+            Instant to) {
+        Console.log("systemIntelligence.outcome", Outcome.ALL.name());
+        Console.log("systemIntelligence.factId", factId);
+        Console.log("systemIntelligence.relatedFactIds", join(relatedFactIds));
+        Console.log("systemIntelligence.definition", definition);
+        Console.log("systemIntelligence.from", text(from));
+        Console.log("systemIntelligence.to", text(to));
+
+        IntelligenceResult intelligenceResult = new DeveloperApi(this.connectionString)
+                .systemIntelligence(factId, relatedFactIds, definition, Outcome.ALL, from, to);
+        List<Intelligence> intelligence = intelligenceResult.getIntelligence();
+        int count = 0;
+        if (intelligence != null) {
+            count = intelligence.size();
+        }
+        Console.log("systemIntelligence.count", String.valueOf(count));
+        Console.log("systemIntelligence.intelligenceResult", intelligenceResult.toJson());
+    }
+
+    @Test
+    public void test_4() {
+        String factId = "PaymentRequest:PAY-1001";
+        List<String> relatedFactIds = new ArrayList<String>();
+        relatedFactIds.add("CustomerAccount:CUST-2001");
+        relatedFactIds.add("PaymentMethod:PM-3001");
+        relatedFactIds.add("RiskProfile:RISK-4001");
+        relatedFactIds.add("MerchantPolicy:POL-5001");
+        String definition = "from llm where factId = 'PaymentRequest:PAY-1001'";
+
+        observeOrder(factId, relatedFactIds, definition, Order.NEWEST_FIRST);
+        observeOrder(factId, relatedFactIds, definition, Order.OLDEST_FIRST);
+    }
+
+    private void observeOrder(
+            String factId,
+            List<String> relatedFactIds,
+            String definition,
+            Order order) {
+        Console.log("systemIntelligence.order", order.name());
+        Console.log("systemIntelligence.outcome", Outcome.ALL.name());
+        Console.log("systemIntelligence.factId", factId);
+        Console.log("systemIntelligence.relatedFactIds", join(relatedFactIds));
+        Console.log("systemIntelligence.definition", definition);
+        Console.log("systemIntelligence.from", "null");
+        Console.log("systemIntelligence.to", "null");
+
+        IntelligenceResult intelligenceResult = new DeveloperApi(this.connectionString)
+                .systemIntelligence(
+                        factId,
+                        relatedFactIds,
+                        definition,
+                        Outcome.ALL,
+                        null,
+                        null,
+                        order);
+        List<Intelligence> intelligence = intelligenceResult.getIntelligence();
+        int count = 0;
+        if (intelligence != null) {
+            count = intelligence.size();
+        }
+        Console.log("systemIntelligence.count", String.valueOf(count));
+        int index = 0;
+        while (intelligence != null && index < intelligence.size()) {
+            Intelligence record = intelligence.get(index);
+            Console.log("systemIntelligence.ordered.index", String.valueOf(index));
+            Console.log("systemIntelligence.ordered.analysisId", text(record.getAnalysisId()));
+            Console.log("systemIntelligence.ordered.createdAt", text(record.getCreatedAt()));
+            index = index + 1;
+        }
+        Console.log("systemIntelligence.intelligenceResult", intelligenceResult.toJson());
     }
 
     private String emptyReason(
