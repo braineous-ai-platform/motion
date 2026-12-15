@@ -1,0 +1,18 @@
+{
+  "changed_on": null,
+  "dashboards": [
+    {
+      "id": 9,
+      "title": "Mutation Audit"
+    }
+  ],
+  "datasource_id": 19,
+  "datasource_name": "system_mutation_audit",
+  "datasource_type": "table",
+  "id": 32,
+  "params": "{\"datasource\": \"19__table\", \"viz_type\": \"table\", \"query_mode\": \"raw\", \"all_columns\": [\"_id\", \"mutationId\", \"createdAt\", \"perception\", \"cognitiveQuery\", \"cognitiveResultJson\"], \"groupby\": [], \"metrics\": [], \"percent_metrics\": [], \"adhoc_filters\": [], \"order_by_cols\": [\"[\\\"createdAtInstant\\\", false]\"], \"row_limit\": 10000, \"server_pagination\": false, \"page_length\": 10, \"include_search\": true, \"show_cell_bars\": false, \"align_pn\": false, \"color_pn\": false, \"table_timestamp_format\": \"smart_date\", \"column_config\": {\"_id\": {\"columnWidth\": 160, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Observation\"}, \"mutationId\": {\"columnWidth\": 280, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Mutation\"}, \"createdAt\": {\"columnWidth\": 240, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Created\"}, \"perception\": {\"columnWidth\": 360, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Perception\"}, \"cognitiveQuery\": {\"columnWidth\": 360, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Cognitive query\"}, \"cognitiveResultJson\": {\"columnWidth\": 360, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Cognitive result\"}}}",
+  "query_context": "{\"datasource\": {\"id\": 19, \"type\": \"table\"}, \"force\": false, \"queries\": [{\"columns\": [\"_id\", \"mutationId\", \"createdAt\", \"perception\", \"cognitiveQuery\", \"cognitiveResultJson\"], \"metrics\": [], \"filters\": [], \"extras\": {\"having\": \"\", \"where\": \"\"}, \"row_limit\": 10000, \"orderby\": [[\"createdAtInstant\", false]], \"is_timeseries\": false}], \"form_data\": {\"datasource\": \"19__table\", \"viz_type\": \"table\", \"query_mode\": \"raw\", \"all_columns\": [\"_id\", \"mutationId\", \"createdAt\", \"perception\", \"cognitiveQuery\", \"cognitiveResultJson\"], \"groupby\": [], \"metrics\": [], \"percent_metrics\": [], \"adhoc_filters\": [], \"order_by_cols\": [\"[\\\"createdAtInstant\\\", false]\"], \"row_limit\": 10000, \"server_pagination\": false, \"page_length\": 10, \"include_search\": true, \"show_cell_bars\": false, \"align_pn\": false, \"color_pn\": false, \"table_timestamp_format\": \"smart_date\", \"column_config\": {\"_id\": {\"columnWidth\": 160, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Observation\"}, \"mutationId\": {\"columnWidth\": 280, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Mutation\"}, \"createdAt\": {\"columnWidth\": 240, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Created\"}, \"perception\": {\"columnWidth\": 360, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Perception\"}, \"cognitiveQuery\": {\"columnWidth\": 360, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Cognitive query\"}, \"cognitiveResultJson\": {\"columnWidth\": 360, \"truncateLongCells\": true, \"horizontalAlign\": \"left\", \"customColumnName\": \"Cognitive result\"}}}, \"result_format\": \"json\", \"result_type\": \"full\"}",
+  "slice_name": "Mutation Audit",
+  "uuid": "b5a47ddd-5c14-4e77-affc-a3fa2c780962",
+  "viz_type": "table"
+}

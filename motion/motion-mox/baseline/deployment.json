@@ -67,6 +67,11 @@
       "id": 8,
       "slug": "mox",
       "title": "MOX"
+    },
+    "mutation_audit": {
+      "id": 9,
+      "slug": "mutation-audit",
+      "title": "Mutation Audit"
     }
   },
   "landing_charts": [
@@ -99,6 +104,11 @@
       "id": 30,
       "name": "Perception",
       "section": "System Analysis"
+    },
+    {
+      "id": 31,
+      "name": "Real-time Mutations",
+      "section": "System Mutation"
     }
   ]
 }

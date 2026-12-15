@@ -19,7 +19,11 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class CgoChangeExplorerViewIT {
@@ -27,6 +31,8 @@ public class CgoChangeExplorerViewIT {
     private static final String SOURCE_DATABASE = "cgo";
 
     private static final String SOURCE_COLLECTION = "cgo_edges_observability";
+
+    private static final int DISPLAY_CAP = 10000;
 
     private String accessToken;
 
@@ -42,17 +48,26 @@ public class CgoChangeExplorerViewIT {
         Console.log("CgoChangeExplorerViewIT.superset", TmExecutionOutcomes.SUPERSET_URL);
 
         SourceRecords source = this.readSource();
+        List<WindowRow> expected = this.newestWindow(source.rows);
         Console.log("CgoChangeExplorerViewIT.mongo.total", String.valueOf(source.total));
         Console.log("CgoChangeExplorerViewIT.mongo.add", String.valueOf(source.add));
         Console.log("CgoChangeExplorerViewIT.mongo.update", String.valueOf(source.update));
         Console.log("CgoChangeExplorerViewIT.mongo.remove", String.valueOf(source.remove));
+        Console.log("CgoChangeExplorerViewIT.window.size", String.valueOf(expected.size()));
         Assertions.assertTrue(source.total > 0, "cgo.cgo_edges_observability has no records");
+        Assertions.assertTrue(expected.size() > 0, "newest window is empty");
+        Assertions.assertTrue(expected.size() <= DISPLAY_CAP, "window exceeds display cap");
+        if (source.total > DISPLAY_CAP) {
+            Assertions.assertEquals(DISPLAY_CAP, expected.size(), "capped window size");
+        } else {
+            Assertions.assertEquals(source.total, (long) expected.size(), "uncapped window size");
+        }
 
         Assertions.assertTrue(this.login(), "POST /api/v1/security/login");
         Assertions.assertTrue(this.loadCsrf(), "GET /api/v1/security/csrf_token/");
 
         JsonArray data = this.executeQueryset();
-        Assertions.assertEquals(source.total, (long) data.size(), "queryset row count");
+        Assertions.assertEquals((long) expected.size(), (long) data.size(), "queryset row count");
 
         SourceRecords queryset = this.readQueryset(data);
         Console.log("CgoChangeExplorerViewIT.queryset.add", String.valueOf(queryset.add));
@@ -61,23 +76,118 @@ public class CgoChangeExplorerViewIT {
         Console.log("CgoChangeExplorerViewIT.queryset.first", data.get(0).toString());
         Console.log("CgoChangeExplorerViewIT.queryset.last", data.get(data.size() - 1).toString());
 
-        Assertions.assertEquals(source.add, queryset.add, "queryset ADD");
-        Assertions.assertEquals(source.update, queryset.update, "queryset UPDATE");
-        Assertions.assertEquals(source.remove, queryset.remove, "queryset REMOVE");
-        Assertions.assertEquals(source.keys.size(), queryset.keys.size(), "queryset key cardinality");
+        this.assertNewestFirst(data);
+        WindowRow newestStored = expected.get(0);
+        JsonObject first = data.get(0).getAsJsonObject();
+        Assertions.assertEquals(newestStored.observedAt, this.readString(first, "observedAt"), "newest observedAt retained");
+        Assertions.assertEquals(newestStored.edgeId, this.readString(first, "edgeId"), "newest edgeId retained");
+        Assertions.assertEquals(newestStored.key, this.rowKey(first), "newest event retained");
 
-        for (Map.Entry<String, Integer> entry : source.keys.entrySet()) {
+        Map<String, Integer> expectedKeys = this.keysOf(expected);
+        Assertions.assertEquals(expectedKeys.size(), queryset.keys.size(), "queryset key cardinality");
+        for (Map.Entry<String, Integer> entry : expectedKeys.entrySet()) {
             Assertions.assertEquals(
                     entry.getValue(),
                     queryset.keys.get(entry.getKey()),
-                    "queryset missing source record " + entry.getKey());
+                    "queryset missing newest-window record " + entry.getKey());
         }
         for (Map.Entry<String, Integer> entry : queryset.keys.entrySet()) {
             Assertions.assertEquals(
                     entry.getValue(),
-                    source.keys.get(entry.getKey()),
+                    expectedKeys.get(entry.getKey()),
                     "queryset extra record " + entry.getKey());
         }
+
+        if (source.total > DISPLAY_CAP) {
+            WindowRow oldestStored = this.oldest(source.rows);
+            Assertions.assertFalse(
+                    queryset.keys.containsKey(oldestStored.key),
+                    "oldest event displayed");
+            Console.log("CgoChangeExplorerViewIT.oldest.excluded", oldestStored.key);
+        }
+    }
+
+    private List<WindowRow> newestWindow(List<WindowRow> rows) {
+        List<WindowRow> sorted = new ArrayList<WindowRow>(rows);
+        Collections.sort(sorted, this.windowOrder());
+        if (sorted.size() <= DISPLAY_CAP) {
+            return sorted;
+        }
+        return sorted.subList(0, DISPLAY_CAP);
+    }
+
+    private Comparator<WindowRow> windowOrder() {
+        return new Comparator<WindowRow>() {
+            public int compare(WindowRow left, WindowRow right) {
+                int observed = right.observedAt.compareTo(left.observedAt);
+                if (observed != 0) {
+                    return observed;
+                }
+                return right.edgeId.compareTo(left.edgeId);
+            }
+        };
+    }
+
+    private void assertNewestFirst(JsonArray data) {
+        int i = 0;
+        while (i < data.size() - 1) {
+            JsonObject current = data.get(i).getAsJsonObject();
+            JsonObject next = data.get(i + 1).getAsJsonObject();
+            String currentObserved = this.readString(current, "observedAt");
+            String nextObserved = this.readString(next, "observedAt");
+            int observed = currentObserved.compareTo(nextObserved);
+            Assertions.assertTrue(observed >= 0, "observedAt not descending at " + i);
+            if (observed == 0) {
+                String currentEdge = this.readString(current, "edgeId");
+                String nextEdge = this.readString(next, "edgeId");
+                Assertions.assertTrue(
+                        currentEdge.compareTo(nextEdge) >= 0,
+                        "edgeId not descending at tied observedAt " + i);
+            }
+            i = i + 1;
+        }
+    }
+
+    private WindowRow oldest(List<WindowRow> rows) {
+        WindowRow found = rows.get(0);
+        int i = 1;
+        while (i < rows.size()) {
+            WindowRow row = rows.get(i);
+            int observed = row.observedAt.compareTo(found.observedAt);
+            if (observed < 0 || (observed == 0 && row.edgeId.compareTo(found.edgeId) < 0)) {
+                found = row;
+            }
+            i = i + 1;
+        }
+        return found;
+    }
+
+    private Map<String, Integer> keysOf(List<WindowRow> rows) {
+        Map<String, Integer> keys = new HashMap<String, Integer>();
+        int i = 0;
+        while (i < rows.size()) {
+            WindowRow row = rows.get(i);
+            Integer existing = keys.get(row.key);
+            if (existing == null) {
+                keys.put(row.key, Integer.valueOf(1));
+            } else {
+                keys.put(row.key, Integer.valueOf(existing.intValue() + 1));
+            }
+            i = i + 1;
+        }
+        return keys;
+    }
+
+    private String rowKey(JsonObject row) {
+        return this.readString(row, "edgeId")
+                + "|"
+                + this.readString(row, "fromFactId")
+                + "|"
+                + this.readString(row, "toFactId")
+                + "|"
+                + this.readString(row, "operation")
+                + "|"
+                + this.readString(row, "observedAt");
     }
 
     private SourceRecords readSource() {
@@ -183,6 +293,15 @@ public class CgoChangeExplorerViewIT {
         } else {
             records.keys.put(key, Integer.valueOf(existing.intValue() + 1));
         }
+
+        WindowRow row = new WindowRow();
+        row.edgeId = edgeId;
+        row.fromFactId = fromFactId;
+        row.toFactId = toFactId;
+        row.operation = operation;
+        row.observedAt = observedAt;
+        row.key = key;
+        records.rows.add(row);
     }
 
     private boolean isApprovedOperation(String operation) {
@@ -341,6 +460,16 @@ public class CgoChangeExplorerViewIT {
         private long update;
         private long remove;
         private Map<String, Integer> keys = new HashMap<String, Integer>();
+        private List<WindowRow> rows = new ArrayList<WindowRow>();
+    }
+
+    private static class WindowRow {
+        private String edgeId;
+        private String fromFactId;
+        private String toFactId;
+        private String operation;
+        private String observedAt;
+        private String key;
     }
 
     private static class HttpResponse {

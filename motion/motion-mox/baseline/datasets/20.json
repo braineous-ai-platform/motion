@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-12-11T07:29:48.352363",
+  "database": 4,
+  "database_name": "motion-analysis-observability",
+  "id": 20,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "SELECT * FROM mutation_observability.aggregate('[{\"$match\":{\"cognitiveQuery\":{\"$type\":\"string\"}}},{\"$project\":{\"matches\":{\"$regexFindAll\":{\"input\":\"$cognitiveQuery\",\"regex\":\"(?:^|[^A-Za-z0-9_])definition\\\\s*=\\\\s*\\u0027([^\\u0027]*)\\u0027\",\"options\":\"i\"}}}},{\"$unwind\":\"$matches\"},{\"$project\":{\"definition\":{\"$trim\":{\"input\":{\"$arrayElemAt\":[\"$matches.captures\",0]}}}}},{\"$match\":{\"definition\":{\"$nin\":[null,\"\"]}}},{\"$group\":{\"_id\":\"$definition\"}},{\"$project\":{\"_id\":0,\"definition\":\"$_id\"}},{\"$sort\":{\"definition\":1}}]','{}')",
+  "table_name": "mutation_audit_definitions",
+  "uuid": "d135e279-3102-4830-bdab-e333ad788eef"
+}

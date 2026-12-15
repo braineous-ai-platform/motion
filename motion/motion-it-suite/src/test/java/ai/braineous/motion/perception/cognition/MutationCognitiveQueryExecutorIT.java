@@ -109,8 +109,18 @@ public class MutationCognitiveQueryExecutorIT {
             queryNames.add(Q2);
             queryNames.add(Q3);
 
+            List<String> executedSql = new ArrayList<String>();
             TxExecutionResult txResult =
-                    this.mutationCognitiveQueryExecutor.analyze(perception, queryNames);
+                    this.mutationCognitiveQueryExecutor.analyze(
+                            perception,
+                            queryNames,
+                            executedSql);
+            Assertions.assertEquals(3, executedSql.size());
+            Assertions.assertEquals(PAY_V1_SQL, executedSql.get(0));
+            Assertions.assertEquals(PAY_V1_SQL, executedSql.get(1));
+            Assertions.assertEquals(PAY_V1_SQL, executedSql.get(2));
+            Assertions.assertTrue(executedSql.get(0).contains(
+                    "definition = 'When the expression is true, the result is success. Otherwise, the result is fail.'"));
 
             Console.log("MutationCognitiveQueryExecutorIT.test_1", String.valueOf(txResult));
 

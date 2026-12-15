@@ -1,0 +1,15 @@
+{
+  "certification_details": null,
+  "certified_by": null,
+  "changed_on": "2026-12-11T08:01:27.150130",
+  "changed_on_utc": null,
+  "css": "\n#slice_32-controls {\n  display: none;\n}\n",
+  "dashboard_title": "Mutation Audit",
+  "id": 9,
+  "json_metadata": "{\"native_filter_configuration\": [{\"id\": \"NATIVE_FILTER-MOX-MUTATION-DEFINITION\", \"name\": \"Definition\", \"filterType\": \"filter_select\", \"targets\": [{\"datasetId\": 20, \"column\": {\"name\": \"definition\"}}], \"defaultDataMask\": {\"extraFormData\": {}, \"filterState\": {}, \"ownState\": {}}, \"controlValues\": {\"enableEmptyFilter\": true, \"defaultToFirstItem\": false, \"multiSelect\": false, \"searchAllOptions\": false, \"inverseSelection\": false, \"creatable\": false}, \"cascadeParentIds\": [], \"scope\": {\"rootPath\": [\"ROOT_ID\"], \"excluded\": []}, \"type\": \"NATIVE_FILTER\", \"description\": \"Stored definition text. Required. Applies only to Mutation Audit.\", \"chartsInScope\": [32], \"tabsInScope\": []}, {\"id\": \"NATIVE_FILTER-MOX-MUTATION-TIME\", \"name\": \"Created\", \"filterType\": \"filter_time\", \"targets\": [{}], \"defaultDataMask\": {\"extraFormData\": {}, \"filterState\": {}, \"ownState\": {}}, \"controlValues\": {}, \"cascadeParentIds\": [], \"scope\": {\"rootPath\": [\"ROOT_ID\"], \"excluded\": []}, \"type\": \"NATIVE_FILTER\", \"description\": \"Inclusive UTC createdAt range. Required. Applies only to Mutation Audit.\", \"chartsInScope\": [32], \"tabsInScope\": []}], \"global_chart_configuration\": {\"scope\": {\"rootPath\": [\"ROOT_ID\"], \"excluded\": []}, \"chartsInScope\": [32]}, \"chart_configuration\": {}, \"color_scheme\": \"\", \"refresh_frequency\": 0, \"expanded_slices\": {}, \"label_colors\": {}, \"shared_label_colors\": [], \"timed_refresh_immune_slices\": [], \"cross_filters_enabled\": false, \"default_filters\": \"{}\", \"map_label_colors\": {}, \"color_scheme_domain\": [], \"filter_bar_orientation\": \"HORIZONTAL\", \"show_native_filters\": true}",
+  "position_json": "{\"DASHBOARD_VERSION_KEY\": \"v2\", \"ROOT_ID\": {\"children\": [\"GRID_ID\"], \"id\": \"ROOT_ID\", \"type\": \"ROOT\"}, \"GRID_ID\": {\"children\": [\"ROW-mutation-audit\"], \"id\": \"GRID_ID\", \"type\": \"GRID\"}, \"ROW-mutation-audit\": {\"children\": [\"CHART-32\"], \"id\": \"ROW-mutation-audit\", \"meta\": {\"background\": \"BACKGROUND_TRANSPARENT\"}, \"type\": \"ROW\"}, \"CHART-32\": {\"children\": [], \"id\": \"CHART-32\", \"meta\": {\"chartId\": 32, \"height\": 50, \"hideChartControls\": true, \"sliceName\": \"Mutation Audit\", \"sliceNameOverride\": \"Mutation Audit\", \"uuid\": \"b5a47ddd-5c14-4e77-affc-a3fa2c780962\", \"width\": 12}, \"type\": \"CHART\"}}",
+  "published": true,
+  "slug": "mutation-audit",
+  "url": "/superset/dashboard/mutation-audit/",
+  "uuid": "4a148da9-1c26-4e59-8e6b-9be5870d3f32"
+}

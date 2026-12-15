@@ -28,7 +28,8 @@ public class MutationCognitiveQueryExecutor {
 
     public TxExecutionResult analyze(
             Perception perception,
-            List<String> queryNames) {
+            List<String> queryNames,
+            List<String> executedSql) {
 
         List<Query> queries = new ArrayList<Query>();
         List<String> commitOrder = new ArrayList<String>();
@@ -37,6 +38,9 @@ public class MutationCognitiveQueryExecutor {
             for (int i = 0; i < queryNames.size(); i++) {
                 String name = queryNames.get(i);
                 String sql = this.mutationQueryStore.get(name);
+                if (executedSql != null) {
+                    executedSql.add(sql);
+                }
 
                 Query query = new Query();
                 query.setId(name);

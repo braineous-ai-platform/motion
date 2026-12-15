@@ -1,0 +1,11 @@
+{
+  "changed_on": "2026-12-10T23:09:35.561897",
+  "database": 4,
+  "database_name": "motion-analysis-observability",
+  "id": 18,
+  "kind": "virtual",
+  "schema": "",
+  "sql": "SELECT * FROM mutation_observability.aggregate('[{\"$addFields\":{\"createdAtInstant\":{\"$dateFromString\":{\"dateString\":\"$createdAt\",\"onError\":null,\"onNull\":null}}}},{\"$sort\":{\"createdAtInstant\":-1}},{\"$project\":{\"_id\":1,\"perception\":1,\"mutationId\":1,\"createdAt\":1,\"createdAtInstant\":1,\"cognitiveQuery\":1,\"cognitiveResultJson\":1}}]','{}')",
+  "table_name": "system_mutation_observability",
+  "uuid": "b3b1063c-7416-4328-ba53-0954949451a9"
+}

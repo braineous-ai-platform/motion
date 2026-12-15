@@ -44,7 +44,10 @@
       "ROW-cgo",
       "HEADER-motion",
       "ROW-motion",
-      "MARKDOWN-f6"
+      "MARKDOWN-f6",
+      "HEADER-mutation",
+      "ROW-mutation",
+      "MARKDOWN-mutation-audit"
     ],
     "headers": [
       {
@@ -54,6 +57,10 @@
       {
         "id": "HEADER-motion",
         "text": "System Analysis"
+      },
+      {
+        "id": "HEADER-mutation",
+        "text": "System Mutation"
       },
       {
         "id": "HEADER-tm",
@@ -114,12 +121,22 @@
         "height": 40,
         "width": 12,
         "hideChartControls": true
+      },
+      {
+        "id": "CHART-31",
+        "chartId": 31,
+        "sliceName": "Real-time Mutations",
+        "sliceNameOverride": "Real-time Mutations",
+        "height": 50,
+        "width": 12,
+        "hideChartControls": true
       }
     ],
     "sections_expected": [
       "Transaction Manager",
       "Cognitive Graph",
-      "System Analysis"
+      "System Analysis",
+      "System Mutation"
     ]
   },
   "fingerprints": {
@@ -200,12 +217,24 @@
       "title": "MOX",
       "slug": "mox",
       "uuid": "cb7edc26-7038-43c7-88a4-d3965e0299e0",
-      "changed_on": "2026-12-02T00:40:13.284934",
-      "md5_position_metadata_css": "5b994663270513129da38d1647ed5e91",
+      "changed_on": "2026-12-11T08:01:27.235097",
+      "md5_position_metadata_css": "95564cfb6d7dc14820d014432ad07d10",
       "refresh_frequency": 60,
       "published": true,
       "url": "/superset/dashboard/mox/",
-      "lock_md5": "cf572d9a925086374a0c31ea80c8ae95"
+      "lock_md5": "8cba02b3f5fd567501fbdd3d5852100e"
+    },
+    "9": {
+      "id": 9,
+      "title": "Mutation Audit",
+      "slug": "mutation-audit",
+      "uuid": "4a148da9-1c26-4e59-8e6b-9be5870d3f32",
+      "changed_on": "2026-12-11T08:01:27.150130",
+      "md5_position_metadata_css": "a02c86379c18b6bcad907d0e111c1d74",
+      "refresh_frequency": 0,
+      "published": true,
+      "url": "/superset/dashboard/mutation-audit/",
+      "lock_md5": "8250f55fadb1bbfa760263a132e9b12e"
     }
   },
   "landing_charts": [
@@ -459,7 +488,7 @@
     "6": {
       "id": 6,
       "table_name": "cgo_change_explorer",
-      "sql": "SELECT * FROM cgo_edges_observability.aggregate('[{\"$match\":{\"operation\":{\"$in\":[\"ADD\",\"UPDATE\",\"REMOVE\"]}}},{\"$project\":{\"_id\":0,\"edgeId\":1,\"fromFactId\":1,\"toFactId\":1,\"operation\":1,\"observedAt\":1}},{\"$sort\":{\"observedAt\":1}}]','{}')",
+      "sql": "SELECT * FROM cgo_edges_observability.aggregate('[{\"$match\":{\"operation\":{\"$in\":[\"ADD\",\"UPDATE\",\"REMOVE\"]}}},{\"$project\":{\"_id\":0,\"edgeId\":1,\"fromFactId\":1,\"toFactId\":1,\"operation\":1,\"observedAt\":1}},{\"$sort\":{\"observedAt\":-1,\"edgeId\":-1}},{\"$limit\":10000}]','{}')",
       "database": "cgo-tm-execution-results"
     },
     "7": {

@@ -1,0 +1,1 @@
+SELECT * FROM mutation_observability.aggregate('[{"$addFields":{"createdAtInstant":{"$dateFromString":{"dateString":"$createdAt","onError":null,"onNull":null}}}},{"$sort":{"createdAtInstant":-1}},{"$project":{"_id":1,"perception":1,"mutationId":1,"createdAt":1,"createdAtInstant":1,"cognitiveQuery":1,"cognitiveResultJson":1}}]','{}')

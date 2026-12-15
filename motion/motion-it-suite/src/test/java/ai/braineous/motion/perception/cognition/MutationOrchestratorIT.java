@@ -23,6 +23,7 @@ import org.bson.Document;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -158,7 +159,20 @@ public class MutationOrchestratorIT {
             Assertions.assertTrue(root.has("perception"));
             Assertions.assertTrue(root.has("mutationId"));
             Assertions.assertTrue(root.has("createdAt"));
+            Assertions.assertTrue(root.get("createdAt").isJsonPrimitive());
+            String createdAt = root.get("createdAt").getAsString();
+            Instant parsedCreatedAt = Instant.parse(createdAt);
+            Assertions.assertEquals(parsedCreatedAt.toString(), createdAt);
+            String expectedCognitiveQuery =
+                    PAY_V1_SQL + "\n" + PAY_V1_SQL + "\n" + PAY_V1_SQL;
+            Assertions.assertEquals(expectedCognitiveQuery, mutation.getCognitiveQuery());
             Assertions.assertTrue(root.has("cognitiveQuery"));
+            Assertions.assertTrue(root.get("cognitiveQuery").isJsonPrimitive());
+            Assertions.assertEquals(
+                    expectedCognitiveQuery,
+                    root.get("cognitiveQuery").getAsString());
+            Assertions.assertTrue(root.get("cognitiveQuery").getAsString().contains(
+                    "definition = 'When the expression is true, the result is success. Otherwise, the result is fail.'"));
             Assertions.assertTrue(root.has("cognitiveResultJson"));
             Assertions.assertFalse(root.has("eventId"));
             Assertions.assertFalse(root.has("eventType"));
@@ -187,6 +201,9 @@ public class MutationOrchestratorIT {
             Assertions.assertEquals(
                     cognitiveResultJson,
                     restored.getCognitiveResultJson());
+            Assertions.assertEquals(
+                    expectedCognitiveQuery,
+                    restored.getCognitiveQuery());
             Assertions.assertNotNull(restored.getPerception());
             Assertions.assertNotNull(restored.getPerception().getObservation());
             Assertions.assertEquals(
