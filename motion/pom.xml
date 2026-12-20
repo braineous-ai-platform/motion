@@ -10,6 +10,7 @@
     <module>motion-api</module>
     <module>motion-ingestion</module>
     <module>motion-perception</module>
+    <module>motion-perception-pack</module>
     <module>motion-mox</module>
     <module>motion-test-suite</module>
     <module>motion-it-suite</module>
