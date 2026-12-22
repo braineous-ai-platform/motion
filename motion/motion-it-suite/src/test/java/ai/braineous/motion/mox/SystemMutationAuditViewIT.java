@@ -1,5 +1,11 @@
 package ai.braineous.motion.mox;
 
+import ai.braineous.motion.perception.cognition.MutationPublisher;
+import ai.braineous.motion.perception.model.Observable;
+import ai.braineous.motion.perception.model.Observation;
+import ai.braineous.motion.perception.model.Perception;
+import ai.braineous.motion.perception.model.SystemMutation;
+import ai.braineous.rag.prompt.cgo.api.Fact;
 import ai.braineous.rag.prompt.observe.Console;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -8,6 +14,10 @@ import com.google.gson.JsonParser;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
+import io.quarkus.test.junit.QuarkusTest;
+import io.quarkus.test.junit.QuarkusTestProfile;
+import io.quarkus.test.junit.TestProfile;
+import jakarta.inject.Inject;
 import org.bson.Document;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -18,17 +28,51 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static com.mongodb.client.model.Filters.eq;
+
+@QuarkusTest
+@TestProfile(SystemMutationAuditViewIT.Profile.class)
 public class SystemMutationAuditViewIT {
 
+    public static class Profile implements QuarkusTestProfile {
+
+        @Override
+        public Map<String, String> getConfigOverrides() {
+            Map<String, String> overrides = new HashMap<String, String>();
+            overrides.put("mp.messaging.incoming.mutation-event-in.enabled", "false");
+            return overrides;
+        }
+    }
+
     private static final String DEFINITION = "RESULT IS SUCCESS";
+    private static final String CREATED_AT_OLDER = "2026-12-10T22:16:00Z";
+    private static final String CREATED_AT_NEWER = "2026-12-10T22:17:00Z";
+    private static final String DEFINITION_CLAUSE =
+            "definition = 'When the expression is true, the result is success. Otherwise, the result is fail.'";
+    private static final String COGNITIVE_QUERY =
+            "select from llm where factId = 'PaymentRequest:PAY-1001' "
+                    + DEFINITION_CLAUSE
+                    + "\n"
+                    + "select from llm where factId = 'RiskProfile:RISK-4001' "
+                    + DEFINITION_CLAUSE;
+
+    @Inject
+    MutationPublisher mutationPublisher;
+
+    @Inject
+    MongoClient mongoClient;
 
     private String accessToken;
 
@@ -38,17 +82,30 @@ public class SystemMutationAuditViewIT {
 
     @Test
     public void test_1() {
-        Console.log("SystemMutationAuditViewIT.test_1", "live Mutation Audit against motion.mutation_observability");
-        Assertions.assertTrue(this.login(), "Superset login");
-        Assertions.assertTrue(this.loadCsrf(), "Superset csrf");
+        String olderMutationId = "mutation-audit-it-" + UUID.randomUUID();
+        String newerMutationId = "mutation-audit-it-" + UUID.randomUUID();
+        MongoCollection<Document> observations = observations();
 
-        List<PersistedMutation> persisted = this.readPersisted();
-        Console.log("SystemMutationAuditViewIT.persisted.count", String.valueOf(persisted.size()));
-        Assertions.assertTrue(persisted.size() > 1, "persisted mutation events");
+        try {
+            Console.log("SystemMutationAuditViewIT.test_1", "live Mutation Audit against motion.mutation_observability");
+            Console.log("SystemMutationAuditViewIT.mutationId.older", olderMutationId);
+            Console.log("SystemMutationAuditViewIT.mutationId.newer", newerMutationId);
 
-        this.assertLanding();
-        this.assertAuditDashboard();
-        this.assertDefinitions(persisted);
+            this.mutationPublisher.publish(this.mutation(olderMutationId, CREATED_AT_OLDER));
+            this.mutationPublisher.publish(this.mutation(newerMutationId, CREATED_AT_NEWER));
+            Assertions.assertNotNull(this.await(observations, olderMutationId), "persisted mutation event " + olderMutationId);
+            Assertions.assertNotNull(this.await(observations, newerMutationId), "persisted mutation event " + newerMutationId);
+
+            Assertions.assertTrue(this.login(), "Superset login");
+            Assertions.assertTrue(this.loadCsrf(), "Superset csrf");
+
+            List<PersistedMutation> persisted = this.readPersisted();
+            Console.log("SystemMutationAuditViewIT.persisted.count", String.valueOf(persisted.size()));
+            Assertions.assertTrue(persisted.size() > 1, "persisted mutation events");
+
+            this.assertLanding();
+            this.assertAuditDashboard();
+            this.assertDefinitions(persisted);
 
         JsonArray realtime = this.chartRows(SystemMutationObservability.CHART_ID, null, null);
         Console.log("SystemMutationAuditViewIT.realtime.rows", String.valueOf(realtime.size()));
@@ -111,6 +168,58 @@ public class SystemMutationAuditViewIT {
                 this.readString(realtime.get(0).getAsJsonObject(), SystemMutationObservability.FIELD_MUTATION_ID),
                 this.readString(realtimeAfter.get(0).getAsJsonObject(), SystemMutationObservability.FIELD_MUTATION_ID),
                 "Real-time Mutations newest unchanged");
+        } finally {
+            observations.deleteMany(eq("mutationId", olderMutationId));
+            observations.deleteMany(eq("mutationId", newerMutationId));
+        }
+    }
+
+    private SystemMutation mutation(String mutationId, String createdAt) {
+        SystemMutation mutation = new SystemMutation();
+        mutation.setPerception(this.perception("PaymentRequest:PAY-OBS-" + UUID.randomUUID()));
+        mutation.setMutationId(mutationId);
+        mutation.setCreatedAt(createdAt);
+        mutation.setCognitiveQuery(COGNITIVE_QUERY);
+        mutation.setCognitiveResultJson(
+                "{\"gateResult\":{\"ok\":true,\"why\":\"approved\"}}");
+        return mutation;
+    }
+
+    private Perception perception(String anchorId) {
+        Fact anchor = new Fact(anchorId, "{\"id\":\"" + anchorId + "\"}");
+
+        Observable observable = new Observable();
+        observable.setObservableFactAnchor(anchor);
+
+        Observation observation = new Observation();
+        observation.setObservable(observable);
+
+        Perception perception = new Perception();
+        perception.setObservation(observation);
+        return perception;
+    }
+
+    private Document await(MongoCollection<Document> observations, String mutationId) {
+        Document stored = null;
+        long deadline = System.nanoTime() + Duration.ofSeconds(45).toNanos();
+        while (stored == null && System.nanoTime() < deadline) {
+            stored = observations.find(eq("mutationId", mutationId)).first();
+            if (stored == null) {
+                try {
+                    Thread.sleep(200L);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    return null;
+                }
+            }
+        }
+        return stored;
+    }
+
+    private MongoCollection<Document> observations() {
+        return this.mongoClient
+                .getDatabase(SystemMutationAuditView.SOURCE_DATABASE)
+                .getCollection(SystemMutationAuditView.SOURCE_COLLECTION);
     }
 
     private void assertAudit(JsonArray audited, List<PersistedMutation> expected, Instant from, Instant to) {

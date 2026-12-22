@@ -1,5 +1,11 @@
 package ai.braineous.motion.mox;
 
+import ai.braineous.motion.perception.cognition.MutationPublisher;
+import ai.braineous.motion.perception.model.Observable;
+import ai.braineous.motion.perception.model.Observation;
+import ai.braineous.motion.perception.model.Perception;
+import ai.braineous.motion.perception.model.SystemMutation;
+import ai.braineous.rag.prompt.cgo.api.Fact;
 import ai.braineous.rag.prompt.observe.Console;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -8,6 +14,10 @@ import com.google.gson.JsonParser;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
+import io.quarkus.test.junit.QuarkusTest;
+import io.quarkus.test.junit.QuarkusTestProfile;
+import io.quarkus.test.junit.TestProfile;
+import jakarta.inject.Inject;
 import org.bson.Document;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -18,13 +28,47 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
+import static com.mongodb.client.model.Filters.eq;
+
+@QuarkusTest
+@TestProfile(SystemMutationObservabilityViewIT.Profile.class)
 public class SystemMutationObservabilityViewIT {
+
+    public static class Profile implements QuarkusTestProfile {
+
+        @Override
+        public Map<String, String> getConfigOverrides() {
+            Map<String, String> overrides = new HashMap<String, String>();
+            overrides.put("mp.messaging.incoming.mutation-event-in.enabled", "false");
+            return overrides;
+        }
+    }
+
+    private static final String CREATED_AT = "2026-12-10T22:16:00Z";
+    private static final String DEFINITION =
+            "definition = 'When the expression is true, the result is success. Otherwise, the result is fail.'";
+    private static final String COGNITIVE_QUERY =
+            "select from llm where factId = 'PaymentRequest:PAY-1001' "
+                    + DEFINITION
+                    + "\n"
+                    + "select from llm where factId = 'RiskProfile:RISK-4001' "
+                    + DEFINITION;
+
+    @Inject
+    MutationPublisher mutationPublisher;
+
+    @Inject
+    MongoClient mongoClient;
 
     private String accessToken;
 
@@ -34,60 +78,120 @@ public class SystemMutationObservabilityViewIT {
 
     @Test
     public void test_1() {
-        Console.log(
-                "SystemMutationObservabilityViewIT.test_1",
-                "live Real-time Mutations against motion.mutation_observability");
-        Assertions.assertTrue(this.login(), "Superset login");
-        Assertions.assertTrue(this.loadCsrf(), "Superset csrf");
+        String mutationId = "mutation-observability-it-" + UUID.randomUUID();
+        String anchorId = "PaymentRequest:PAY-OBS-" + UUID.randomUUID();
 
-        List<PersistedMutation> persisted = this.readPersisted();
-        Console.log(
-                "SystemMutationObservabilityViewIT.persisted.count",
-                String.valueOf(persisted.size()));
-        Assertions.assertTrue(persisted.size() > 0, "persisted mutation events");
+        SystemMutation mutation = new SystemMutation();
+        mutation.setPerception(perception(anchorId));
+        mutation.setMutationId(mutationId);
+        mutation.setCreatedAt(CREATED_AT);
+        mutation.setCognitiveQuery(COGNITIVE_QUERY);
+        mutation.setCognitiveResultJson(
+                "{\"gateResult\":{\"ok\":true,\"why\":\"approved\"}}");
 
-        HttpResponse dataset = this.request(
-                "GET",
-                "/api/v1/dataset/" + SystemMutationObservability.DATASET_ID,
-                null,
-                true);
-        this.logResponse("dataset.get", dataset.status);
-        Assertions.assertEquals(200, dataset.status, "GET dataset 18");
-        JsonObject datasetResult = this.parseObject(dataset.body).getAsJsonObject("result");
-        String liveSql = this.readString(datasetResult, "sql").trim();
-        Console.log("SystemMutationObservabilityViewIT.dataset.sql", liveSql);
-        Assertions.assertEquals(SystemMutationObservabilityView.NAME, this.readString(datasetResult, "table_name"));
-        Assertions.assertEquals(SystemMutationObservabilityView.queryset(), liveSql);
+        MongoCollection<Document> observations = observations();
 
-        HttpResponse chart = this.request(
-                "GET",
-                "/api/v1/chart/" + SystemMutationObservability.CHART_ID,
-                null,
-                true);
-        this.logResponse("chart.get", chart.status);
-        Assertions.assertEquals(200, chart.status, "GET chart 31");
-        JsonObject chartResult = this.parseObject(chart.body).getAsJsonObject("result");
-        Console.log(
-                "SystemMutationObservabilityViewIT.chart.name",
-                this.readString(chartResult, "slice_name"));
-        Assertions.assertEquals(SystemMutationObservability.CHART_NAME, this.readString(chartResult, "slice_name"));
-        Assertions.assertEquals(SystemMutationObservability.VIZ_TABLE, this.readString(chartResult, "viz_type"));
+        try {
+            Console.log(
+                    "SystemMutationObservabilityViewIT.test_1",
+                    "live Real-time Mutations against motion.mutation_observability");
+            Console.log("SystemMutationObservabilityViewIT.mutationId", mutationId);
 
-        JsonArray data = this.executeChart(chartResult);
-        Console.log("SystemMutationObservabilityViewIT.chart.rows", String.valueOf(data.size()));
-        Assertions.assertEquals(persisted.size(), data.size(), "chart row count");
-        this.logChart(data);
-        this.assertInstantOrder(data, persisted);
+            this.mutationPublisher.publish(mutation);
+            Document stored = await(observations, mutationId);
+            Assertions.assertNotNull(stored, "persisted mutation event " + mutationId);
 
-        HttpResponse dashboard = this.request(
-                "GET",
-                "/api/v1/dashboard/" + SystemMutationObservability.DASHBOARD_ID,
-                null,
-                true);
-        this.logResponse("dashboard.get", dashboard.status);
-        Assertions.assertEquals(200, dashboard.status, "GET dashboard 8");
-        JsonObject dashboardResult = this.parseObject(dashboard.body).getAsJsonObject("result");
-        this.assertLanding(dashboardResult);
+            Assertions.assertTrue(this.login(), "Superset login");
+            Assertions.assertTrue(this.loadCsrf(), "Superset csrf");
+
+            List<PersistedMutation> persisted = this.readPersisted();
+            Console.log(
+                    "SystemMutationObservabilityViewIT.persisted.count",
+                    String.valueOf(persisted.size()));
+            Assertions.assertTrue(persisted.size() > 0, "persisted mutation events");
+
+            HttpResponse dataset = this.request(
+                    "GET",
+                    "/api/v1/dataset/" + SystemMutationObservability.DATASET_ID,
+                    null,
+                    true);
+            this.logResponse("dataset.get", dataset.status);
+            Assertions.assertEquals(200, dataset.status, "GET dataset 18");
+            JsonObject datasetResult = this.parseObject(dataset.body).getAsJsonObject("result");
+            String liveSql = this.readString(datasetResult, "sql").trim();
+            Console.log("SystemMutationObservabilityViewIT.dataset.sql", liveSql);
+            Assertions.assertEquals(SystemMutationObservabilityView.NAME, this.readString(datasetResult, "table_name"));
+            Assertions.assertEquals(SystemMutationObservabilityView.queryset(), liveSql);
+
+            HttpResponse chart = this.request(
+                    "GET",
+                    "/api/v1/chart/" + SystemMutationObservability.CHART_ID,
+                    null,
+                    true);
+            this.logResponse("chart.get", chart.status);
+            Assertions.assertEquals(200, chart.status, "GET chart 31");
+            JsonObject chartResult = this.parseObject(chart.body).getAsJsonObject("result");
+            Console.log(
+                    "SystemMutationObservabilityViewIT.chart.name",
+                    this.readString(chartResult, "slice_name"));
+            Assertions.assertEquals(SystemMutationObservability.CHART_NAME, this.readString(chartResult, "slice_name"));
+            Assertions.assertEquals(SystemMutationObservability.VIZ_TABLE, this.readString(chartResult, "viz_type"));
+
+            JsonArray data = this.executeChart(chartResult);
+            Console.log("SystemMutationObservabilityViewIT.chart.rows", String.valueOf(data.size()));
+            Assertions.assertEquals(persisted.size(), data.size(), "chart row count");
+            this.logChart(data);
+            this.assertInstantOrder(data, persisted);
+
+            HttpResponse dashboard = this.request(
+                    "GET",
+                    "/api/v1/dashboard/" + SystemMutationObservability.DASHBOARD_ID,
+                    null,
+                    true);
+            this.logResponse("dashboard.get", dashboard.status);
+            Assertions.assertEquals(200, dashboard.status, "GET dashboard 8");
+            JsonObject dashboardResult = this.parseObject(dashboard.body).getAsJsonObject("result");
+            this.assertLanding(dashboardResult);
+        } finally {
+            observations.deleteMany(eq("mutationId", mutationId));
+        }
+    }
+
+    private Document await(MongoCollection<Document> observations, String mutationId) {
+        Document stored = null;
+        long deadline = System.nanoTime() + Duration.ofSeconds(45).toNanos();
+        while (stored == null && System.nanoTime() < deadline) {
+            stored = observations.find(eq("mutationId", mutationId)).first();
+            if (stored == null) {
+                try {
+                    Thread.sleep(200L);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    return null;
+                }
+            }
+        }
+        return stored;
+    }
+
+    private MongoCollection<Document> observations() {
+        return this.mongoClient
+                .getDatabase(SystemMutationObservabilityView.SOURCE_DATABASE)
+                .getCollection(SystemMutationObservabilityView.SOURCE_COLLECTION);
+    }
+
+    private Perception perception(String anchorId) {
+        Fact anchor = new Fact(anchorId, "{\"id\":\"" + anchorId + "\"}");
+
+        Observable observable = new Observable();
+        observable.setObservableFactAnchor(anchor);
+
+        Observation observation = new Observation();
+        observation.setObservable(observable);
+
+        Perception perception = new Perception();
+        perception.setObservation(observation);
+        return perception;
     }
 
     private JsonArray executeChart(JsonObject chartResult) {

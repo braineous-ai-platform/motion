@@ -1,5 +1,14 @@
 package ai.braineous.motion.mox;
 
+import ai.braineous.motion.ingestion.sinkprocessor.model.OperationalView;
+import ai.braineous.motion.perception.cognition.AnalysisStore;
+import ai.braineous.motion.perception.model.Observable;
+import ai.braineous.motion.perception.model.Observation;
+import ai.braineous.motion.perception.model.Perception;
+import ai.braineous.motion.perception.model.SystemAnalysis;
+import ai.braineous.rag.prompt.cgo.api.Edge;
+import ai.braineous.rag.prompt.cgo.api.Fact;
+import ai.braineous.rag.prompt.models.cgo.graph.GraphSnapshot;
 import ai.braineous.rag.prompt.observe.Console;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
@@ -12,6 +21,10 @@ import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoCursor;
+import io.quarkus.test.junit.QuarkusTest;
+import io.quarkus.test.junit.QuarkusTestProfile;
+import io.quarkus.test.junit.TestProfile;
+import jakarta.inject.Inject;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 import org.junit.jupiter.api.Assertions;
@@ -23,14 +36,47 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
+import static com.mongodb.client.model.Filters.eq;
+
+@QuarkusTest
+@TestProfile(SystemAnalysisObservabilityViewIT.Profile.class)
 public class SystemAnalysisObservabilityViewIT {
 
+    public static class Profile implements QuarkusTestProfile {
+
+        @Override
+        public Map<String, String> getConfigOverrides() {
+            Map<String, String> overrides = new HashMap<String, String>();
+            overrides.put("mp.messaging.incoming.mutation-event-in.enabled", "false");
+            return overrides;
+        }
+    }
+
     private static final Gson GSON = new Gson();
+    private static final String CREATED_AT = "2026-11-29T18:15:00Z";
+    private static final String COGNITIVE_QUERY =
+            "select from llm where factId = 'PaymentRequest:PAY-1001'";
+    private static final String COGNITIVE_RESULT_JSON =
+            "{\"commitOrder\":[\"risk_v1\",\"pay_v1\"],"
+                    + "\"gateResult\":{\"ok\":true,\"why\":\"approved\",\"commitId\":null},"
+                    + "\"stepResults\":["
+                    + "{\"id\":\"risk_v1\",\"queryResult\":{\"ok\":true,\"why\":\"approved\"}},"
+                    + "{\"id\":\"pay_v1\",\"queryResult\":{\"ok\":true,\"why\":\"approved\"}}"
+                    + "]}";
+
+    @Inject
+    AnalysisStore analysisStore;
+
+    @Inject
+    MongoClient mongoClient;
 
     private String accessToken;
 
@@ -40,6 +86,16 @@ public class SystemAnalysisObservabilityViewIT {
 
     @Test
     public void test_1() {
+        String analysisId = "analysis-observability-it-" + UUID.randomUUID();
+        MongoCollection<Document> observations = observations();
+
+        try {
+            Console.log("SystemAnalysisObservabilityViewIT.analysisId", analysisId);
+            this.analysisStore.put(this.analysis(analysisId));
+            Assertions.assertNotNull(
+                    observations.find(eq("analysisId", analysisId)).first(),
+                    "persisted analysis event " + analysisId);
+
         Console.log(
                 "SystemAnalysisObservabilityViewIT.test_1.resource",
                 SystemAnalysisObservabilityView.QUERYSET_RESOURCE);
@@ -292,6 +348,94 @@ public class SystemAnalysisObservabilityViewIT {
         Console.log(
                 "SystemAnalysisObservabilityViewIT.browser.url",
                 SystemAnalysisObservability.dashboardUrl());
+        } finally {
+            observations.deleteMany(eq("analysisId", analysisId));
+            this.analysisStore.remove(analysisId);
+        }
+    }
+
+    private SystemAnalysis analysis(String analysisId) {
+        Fact pay = new Fact(
+                "PaymentRequest:PAY-1001",
+                "{\"id\":\"PaymentRequest:PAY-1001\"}");
+        Fact customer = new Fact(
+                "CustomerAccount:CUST-2001",
+                "{\"id\":\"CustomerAccount:CUST-2001\"}");
+        Fact method = new Fact(
+                "PaymentMethod:PM-3001",
+                "{\"id\":\"PaymentMethod:PM-3001\"}");
+        Fact risk = new Fact(
+                "RiskProfile:RISK-4001",
+                "{\"id\":\"RiskProfile:RISK-4001\"}");
+        Fact policy = new Fact(
+                "MerchantPolicy:POL-5001",
+                "{\"id\":\"MerchantPolicy:POL-5001\"}");
+
+        List<Fact> facts = new ArrayList<Fact>();
+        facts.add(pay);
+        facts.add(customer);
+        facts.add(method);
+        facts.add(risk);
+        facts.add(policy);
+
+        Observable observable = new Observable();
+        observable.setObservableFactAnchor(pay);
+        observable.setObservableFacts(facts);
+
+        OperationalView operationalView = new OperationalView();
+        operationalView.setViewId("ov-analysis-observability-it");
+        operationalView.setObservedView(facts);
+
+        Map<String, Fact> nodes = new HashMap<String, Fact>();
+        nodes.put(pay.getId(), pay);
+        nodes.put(customer.getId(), customer);
+        nodes.put(method.getId(), method);
+        nodes.put(risk.getId(), risk);
+        nodes.put(policy.getId(), policy);
+
+        Map<String, Edge> edges = new HashMap<String, Edge>();
+        this.putDirectedEdge(edges, pay, customer, "E:PAY-1001->CUST-2001");
+        this.putDirectedEdge(edges, pay, method, "E:PAY-1001->PM-3001");
+        this.putDirectedEdge(edges, pay, risk, "E:PAY-1001->RISK-4001");
+        this.putDirectedEdge(edges, pay, policy, "E:PAY-1001->POL-5001");
+
+        GraphSnapshot reasoningView = new GraphSnapshot(nodes, edges);
+
+        Observation observation = new Observation();
+        observation.setObservable(observable);
+        observation.setOperationalView(operationalView);
+        observation.setReasoningView(reasoningView);
+
+        Perception perception = new Perception();
+        perception.setObservation(observation);
+
+        SystemAnalysis analysis = new SystemAnalysis();
+        analysis.setAnalysisId(analysisId);
+        analysis.setCreatedAt(CREATED_AT);
+        analysis.setCognitiveQuery(COGNITIVE_QUERY);
+        analysis.setCognitiveResultJson(COGNITIVE_RESULT_JSON);
+        analysis.setPerception(perception);
+        return analysis;
+    }
+
+    private void putDirectedEdge(
+            Map<String, Edge> edges,
+            Fact from,
+            Fact to,
+            String edgeId) {
+        Edge edge = new Edge();
+        edge.setId(edgeId);
+        edge.setFromFactId(from.getId());
+        edge.setToFactId(to.getId());
+        edge.setMode("relational");
+        edge.setScore(1.0);
+        edges.put(edgeId, edge);
+    }
+
+    private MongoCollection<Document> observations() {
+        return this.mongoClient
+                .getDatabase(SystemAnalysisObservabilityView.SOURCE_DATABASE)
+                .getCollection(SystemAnalysisObservabilityView.SOURCE_COLLECTION);
     }
 
     private SourceRecords readSource() {
