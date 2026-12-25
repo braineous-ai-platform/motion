@@ -6,7 +6,7 @@ public final class IngestionOutcome {
     private final boolean success;
     private final String failureReason;
 
-    public IngestionOutcome(int index, boolean success, String failureReason) {
+    IngestionOutcome(int index, boolean success, String failureReason) {
         this.index = index;
         this.success = success;
         this.failureReason = failureReason;

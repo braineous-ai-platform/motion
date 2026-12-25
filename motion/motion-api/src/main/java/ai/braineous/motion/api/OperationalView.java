@@ -2,7 +2,7 @@ package ai.braineous.motion.api;
 
 import java.util.List;
 
-public class OperationalView extends ApiModel {
+class OperationalView extends ApiModel {
 
     private List<Fact> observedView;
 

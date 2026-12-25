@@ -8,7 +8,7 @@ public final class IngestionResult {
 
     private final List<IngestionOutcome> outcomes;
 
-    public IngestionResult(List<IngestionOutcome> outcomes) {
+    IngestionResult(List<IngestionOutcome> outcomes) {
         if (outcomes == null) {
             this.outcomes = Collections.emptyList();
         } else {

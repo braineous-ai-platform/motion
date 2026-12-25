@@ -2,7 +2,7 @@ package ai.braineous.motion.api;
 
 import java.util.List;
 
-public class CognitiveQuery extends ApiModel {
+class CognitiveQuery extends ApiModel {
 
     private String factId;
     private List<String> relatedFactIds;

@@ -9,7 +9,7 @@ abstract class ApiModel {
             .disableHtmlEscaping()
             .create();
 
-    public String toJson() {
+    String toJson() {
         return GSON.toJson(this);
     }
 }
